@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Playhouse">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Melissa's Playhouse</title>
+<style>
+:root{
+  --bg1:#0b2545;--bg2:#4a1d45;--accent:#f08ac4;--accent2:#cdb8f2;--gold:#f2cf8a;
+  --ink:#fbf4ff;--muted:#c3b5e0;--card:rgba(10,22,52,.78);--line:rgba(205,184,242,.42);
+  --ontint:#1b0f33;--good:#35b27c;--bad:#ff7a8a;
+  --hf:'Trebuchet MS','Lucida Grande',Verdana,sans-serif;
+  --script:'Brush Script MT','Snell Roundhand','Segoe Script','Lucida Handwriting',cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+.hidden{display:none!important}
+h1,h2{font-family:var(--hf);margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="home" class="screen hidden">
+  <style>
+    .hero{padding:28px 0 18px}
+    .eyebrow{margin:0 0 6px;color:var(--accent2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+    .hero h1{font-size:44px;line-height:1.02;font-weight:800}
+    .sub{color:var(--muted);margin:10px 0 0;font-size:17px}
+    .decks{display:grid;gap:12px;margin-top:18px}
+    .deck{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;
+      padding:18px 18px;border-radius:18px;border:1.5px solid var(--dc);background:linear-gradient(135deg,var(--d1),var(--d2));
+      transition:transform .15s ease}
+    .deck:active{transform:scale(.985)}
+    .deck b{display:block;font-family:var(--hf);font-size:22px;font-weight:700}
+    .deck span.t{display:block;color:rgba(255,255,255,.72);font-size:14px;margin-top:2px}
+    .deck .best{font-size:12px;font-weight:700;color:var(--dc);white-space:nowrap;text-align:right}
+    .deck .go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dc);color:#150f2b;font-size:18px;flex:none}
+    .custom{margin-top:26px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+    .custom label{display:block;font-weight:700;margin-bottom:10px}
+    .row{display:flex;gap:8px}
+    .row input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit}
+    .row input::placeholder{color:#8e86ad}
+    .fine{color:var(--muted);font-size:12.5px;margin-top:22px;line-height:1.5}
+  </style>
+  <button id="songsBack" class="backlink">&larr; Playhouse</button>
+  <header class="hero">
+    <p class="eyebrow">Melissa's Playhouse</p>
+    <h1>Guess the song</h1>
+    <p class="sub">A few seconds of music. Which song is it?</p>
+  </header>
+  <div id="decks" class="decks"></div>
+  <form id="customForm" class="custom">
+    <label for="customArtist">Or try any artist</label>
+    <div class="row">
+      <input id="customArtist" placeholder="e.g. Harry Styles" autocomplete="off">
+      <button class="btn small" type="submit">Play</button>
+    </div>
+  </form>
+  <button id="demoBtn" class="btn ghostbtn" style="width:100%;margin-top:14px">Try the demo (made-up tunes, works offline)</button>
+  <p class="fine">Clips are the 30-second previews from Apple's public music catalog, so the game needs an internet connection.</p>
+</section>
+
+<section id="songAlbums" class="screen hidden">
+  <style>
+    #saTitle{font-size:34px;margin:4px 0 0}
+    #saHead{color:var(--muted);margin:6px 0 0;font-size:16px}
+    .shead{margin:24px 0 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+  </style>
+  <button id="saBack" class="backlink">&larr; Artists</button>
+  <h2 id="saTitle"></h2>
+  <p id="saHead">Songs from every album, or just one.</p>
+  <div id="saEra" class="decks"></div>
+  <p class="shead">Or pick one album</p>
+  <div id="saAlbums" class="albums"></div>
+</section>
+
+<section id="loading" class="screen hidden">
+  <style>
+    #loading{text-align:center;padding-top:30vh}
+    .spin{width:42px;height:42px;margin:0 auto 18px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:sp 0.9s linear infinite}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    #loadErr{color:var(--bad);margin:0 0 16px}
+  </style>
+  <div id="loadSpin" class="spin"></div>
+  <p id="loadText">Finding songs...</p>
+  <p id="loadErr" class="hidden"></p>
+  <button id="loadDemo" class="btn hidden" style="width:100%;margin-bottom:10px">Try demo mode instead</button>
+  <button id="loadBack" class="btn ghostbtn hidden" style="width:100%">Back</button>
+</section>
+
+<section id="game" class="screen hidden">
+  <style>
+    .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .topbar .ghost{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;flex:none}
+    .deckname{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stats{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+    .pill{background:var(--accent);color:var(--ontint);font-weight:700;border-radius:99px;padding:4px 10px}
+    .streak{color:var(--accent2);font-weight:700}
+    .player{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+    .eq{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:64px;margin-bottom:14px}
+    .eq i{display:block;width:10px;height:10px;border-radius:5px;background:linear-gradient(var(--accent),var(--accent2));transition:height .2s}
+    .player.playing .eq i{animation:bounce .9s ease-in-out infinite}
+    .player.playing .eq i:nth-child(2){animation-delay:-.2s}.player.playing .eq i:nth-child(3){animation-delay:-.5s}
+    .player.playing .eq i:nth-child(4){animation-delay:-.1s}.player.playing .eq i:nth-child(5){animation-delay:-.7s}
+    @keyframes bounce{0%,100%{height:10px}50%{height:56px}}
+    .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:12px}
+    .fill{height:100%;width:0;background:var(--accent)}
+    .levels{display:flex;gap:6px;margin:0 0 14px}
+    .lv{flex:1;text-align:center;font-size:12px;padding:4px 0;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+    .lv.on{background:var(--accent2);color:var(--ontint);border-color:var(--accent2);font-weight:700}
+    .lv.past{opacity:.5}
+    .controls{display:flex;gap:10px}
+    .controls .btn{flex:1}
+    .status{min-height:20px;margin:12px 0 0;font-size:14px;color:var(--accent2);text-align:center}
+    .options{display:grid;gap:10px;margin-top:14px}
+    .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:14px;
+      border:1.5px solid var(--line);background:var(--card);font-size:17px;font-weight:500;transition:background .15s,border-color .15s}
+    .opt:not(:disabled):active{transform:scale(.99)}
+    .opt .n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.12);font-size:12px;font-weight:700;color:var(--muted)}
+    .opt.wrong{border-color:var(--bad);color:var(--muted);text-decoration:line-through;background:rgba(255,122,138,.08)}
+    .opt.right{border-color:var(--good);background:rgba(91,227,160,.16)}
+    .opt:disabled{cursor:default}
+    .reveal{margin-top:16px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+    .verdict{font-family:var(--hf);font-size:22px;font-weight:700;margin-bottom:12px}
+    .verdict.ok{color:var(--good)}
+    .rrow{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+    .rrow img{width:76px;height:76px;border-radius:10px;background:rgba(255,255,255,.1);flex:none;object-fit:cover}
+    .rtitle{font-weight:700;font-size:18px}
+    .rmeta{color:var(--muted);font-size:14px;margin-top:2px}
+    .rrow a{display:inline-block;margin-top:6px;color:var(--accent);font-size:14px;font-weight:700}
+  </style>
+  <div class="topbar">
+    <button id="quit" class="ghost" aria-label="Back to decks">&larr;</button>
+    <div class="deckname" id="gDeck"></div>
+    <div class="stats"><span id="gStreak" class="streak"></span><span id="gRound"></span><span class="pill" id="gScore">0 pts</span></div>
+  </div>
+  <div class="player" id="player">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="levels" id="levels"></div>
+    <div class="controls">
+      <button id="play" class="btn">Play clip</button>
+      <button id="longer" class="btn ghostbtn">Longer clip</button>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+  </div>
+  <div id="options" class="options"></div>
+  <div id="reveal" class="reveal hidden">
+    <div id="verdict" class="verdict"></div>
+    <div class="rrow">
+      <img id="art" alt="Album art">
+      <div>
+        <div class="rtitle" id="rTitle"></div>
+        <div class="rmeta" id="rMeta"></div>
+        <a id="rLink" target="_blank" rel="noopener">Hear the full song</a>
+      </div>
+    </div>
+    <button id="next" class="btn big">Next</button>
+  </div>
+</section>
+
+<section id="result" class="screen hidden">
+  <style>
+    #result{text-align:center;padding-top:8vh}
+    .bigscore{font-family:var(--hf);font-size:84px;font-weight:800;line-height:1;margin:14px 0 4px;color:var(--accent)}
+    .bigscore small{font-size:28px;color:var(--muted);font-weight:700}
+    #resMsg{font-size:30px;margin:8px 0 6px}
+    #resSub{color:var(--muted);margin:0 0 22px}
+    .chips{display:flex;gap:10px;justify-content:center;margin-bottom:26px}
+    .chip{padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+    .chip b{display:block;font-size:20px;color:var(--ink)}
+    #result .btn{width:100%;margin-top:10px}
+    #resKohls{margin:0 0 22px;text-align:center}
+  </style>
+  <p class="eyebrow" id="resDeck"></p>
+  <div class="bigscore"><span id="resScore">0</span><small id="resMax"></small></div>
+  <h2 id="resMsg"></h2>
+  <p id="resSub"></p>
+  <div id="resKohls" class="coupon small hidden">
+    <div class="cp-top">KOHL'S CASH EARNED</div>
+    <div class="cp-amt" id="resCash">$0</div>
+    <div class="cp-fine">Not valid at any real store. Redeem at the register of your imagination.</div>
+  </div>
+  <div class="chips">
+    <div class="chip"><b id="resCorrect">0</b>correct</div>
+    <div class="chip"><b id="resStreak">0</b>best streak</div>
+    <div class="chip"><b id="resBest">0</b>best score</div>
+  </div>
+  <button id="again" class="btn big">Play again</button>
+  <button id="toHome" class="btn ghostbtn">Pick another deck</button>
+</section>
+
+<section id="hub" class="screen">
+  <style>
+    .logo{font-family:var(--script);font-weight:400;font-size:50px;line-height:1.05;margin:6px 0 2px;text-align:center}
+    .marq{overflow:hidden;white-space:nowrap;border-top:1px dotted var(--accent2);border-bottom:1px dotted var(--accent2);padding:4px 0;font-size:12px;color:var(--gold);margin-bottom:6px}
+    .marq span{display:inline-block;padding-left:100%;animation:marq 26s linear infinite}
+    @keyframes marq{to{transform:translateX(-100%)}}
+    .pf{display:flex;gap:12px;align-items:flex-start;padding:12px}
+    .pic{flex:none;width:112px}
+    .pic .frame{display:grid;place-items:center;height:128px;border:3px solid var(--gold);background:radial-gradient(circle at 50% 35%,#7f6c9c,#2b1a4f 65%,#0b2545);font-size:56px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+    .pic small{display:block;text-align:center;margin-top:5px;font-size:11px;color:var(--muted)}
+    .who{flex:1;min-width:0;font-size:13px;line-height:1.55}
+    .who .nm{font-family:var(--hf);font-size:24px;font-weight:700;color:var(--gold);line-height:1.1}
+    .who .tg{color:var(--accent2);font-style:italic;margin:2px 0 8px}
+    .online{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#9bd0ff}
+    .online i{width:9px;height:9px;border-radius:50%;background:#7fb8ff;box-shadow:0 0 8px #7fb8ff;animation:blink 1.2s steps(2,start) infinite}
+    .blink{animation:blink 1.2s steps(2,start) infinite}
+    @keyframes blink{to{visibility:hidden}}
+    .top3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+    .t3{display:block;text-align:center;border:0;background:none;padding:0;color:var(--ink)}
+    .t3 .av{display:grid;place-items:center;aspect-ratio:1;border:2px solid var(--accent2);font-size:34px;margin-bottom:6px;
+      background:linear-gradient(145deg,#4a1d45,#0b2545);box-shadow:3px 3px 0 rgba(0,0,0,.5);transition:transform .12s}
+    .t3:active .av{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.5)}
+    .t3 b{display:block;font-size:12.5px;color:#9fc2ff;text-decoration:underline}
+    .t3 small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+    .ms-tbl{width:100%;border-collapse:collapse;font-size:13px}
+    .ms-tbl td{padding:7px 9px;vertical-align:top;border-top:1px solid rgba(205,184,242,.28)}
+    .ms-tbl tr:first-child td{border-top:0}
+    .ms-tbl td:first-child{width:34%;font-weight:700;background:rgba(90,35,70,.55);color:var(--gold)}
+  </style>
+  <h1 class="logo">Melissa's Playhouse</h1>
+  <div class="marq"><span>~*~ welcome to my page ~*~ guess the song ~*~ album review ~*~ tarot ~*~ kohl's cash ~*~ jewel tones only ~*~ thanks for the add ~*~ no mint allowed ~*~</span></div>
+
+  <div class="ms-box">
+    <div class="ms-h">Melissa</div>
+    <div class="pf">
+      <div class="pic"><div class="frame" aria-hidden="true">&#128302;</div><small>View my: Games | Cards</small></div>
+      <div class="who">
+        <div class="nm">Melissa</div>
+        <div class="tg">"enchanted, jewel toned, cozy witch"</div>
+        <div class="online"><i></i><span class="blink">Online Now!</span></div>
+        <div>Mood: <span id="pfMood"></span></div>
+        <div>Profile views: <b id="pfViews">000001</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ms-box">
+    <div class="ms-h">Now playing</div>
+    <div class="ms-b" style="font-size:13px">&#9835; <span id="nowPlaying"></span></div>
+  </div>
+
+  <div class="ms-box">
+    <div class="ms-h">Melissa's Top 3 (click to play)</div>
+    <div class="top3">
+      <button id="hubSongs" class="t3"><span class="av">&#127925;</span><b>Guess the song</b><small>a few seconds of music</small></button>
+      <button id="hubAlbums" class="t3"><span class="av">&#128191;</span><b>Album review</b><small>every track in order</small></button>
+      <button id="hubTarot" class="t3"><span class="av">&#128302;</span><b>Tarot</b><small>readings with a twist</small></button>
+    </div>
+  </div>
+
+  <div class="ms-box special">
+    <div class="ms-h">&#9733; Special section &#9733;</div>
+    <button id="hubKohls" class="spbtn">
+      <span class="spic" aria-hidden="true">&#128717;&#65039;</span>
+      <span class="sptx"><b>Songs that make me want to spend Kohl's Cash</b><small><span id="kcCount">113</span> songs. Guess them from a snippet and earn pretend coupons.</small></span>
+    </button>
+  </div>
+
+  <div class="ms-box">
+    <div class="ms-h">About me</div>
+    <div class="ms-b" style="font-size:13px;line-height:1.6">Hi! I like jewel tones, velvet, candlelight and knowing every word to the whole album. Look around, play a game, pull a card. Blue, purple and pink forever. Not mint.</div>
+  </div>
+
+  <div class="ms-box">
+    <div class="ms-h">Melissa's Interests</div>
+    <table class="ms-tbl">
+      <tr><td>Music</td><td>Taylor Swift, One Direction, New Kids on the Block, and the Kohl's Cash playlist</td></tr>
+      <tr><td>Colors</td><td>Spellbound, Solstice, Jacaranda, Heliotrope</td></tr>
+      <tr><td>Hobbies</td><td>Tarot, moon watching, spending Kohl's Cash, putting albums in the right order</td></tr>
+      <tr><td>Who I'd like to meet</td><td>Anyone who also knows the bridge</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="tarot" class="screen hidden">
+  <style>
+    .moonline{margin:14px 0 0;color:var(--accent2);font-weight:700}
+    .lbl{display:block;margin:20px 0 8px;font-weight:700}
+    #tarotAsk{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit}
+    #tarotAsk::placeholder{color:#8e86ad}
+    .tonechips{display:flex;flex-wrap:wrap;gap:8px}
+    .tchip{border:1.5px solid var(--line);background:var(--card);padding:8px 13px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted)}
+    .tchip.on{background:var(--accent);color:var(--ontint);border-color:var(--accent)}
+    .spreads{display:grid;gap:10px;margin-top:22px}
+  </style>
+  <button id="tarotBack" class="backlink">&larr; Playhouse</button>
+  <header class="hero">
+    <p class="eyebrow">Melissa's Playhouse</p>
+    <h1>Tarot</h1>
+    <p class="sub">Gentle, good-witch readings. Every card comes with a surprise.</p>
+  </header>
+  <p id="moonLine" class="moonline"></p>
+  <label class="lbl" for="tarotAsk">What is on your mind? (optional)</label>
+  <input id="tarotAsk" placeholder="A question, a wish, or nothing at all" autocomplete="off" maxlength="120">
+  <span class="lbl">Flavor</span>
+  <div id="toneChips" class="tonechips"></div>
+  <p class="fine" id="toneNote" style="margin-top:10px"></p>
+  <div class="spreads">
+    <button id="spDay" class="btn big">Card of the day</button>
+    <button id="spOne" class="btn big ghostbtn">Draw one card</button>
+    <button id="spThree" class="btn big ghostbtn">Three-card spread</button>
+  </div>
+  <p class="fine">Candle rituals: never leave a flame unattended, and a flameless candle works just as well. Tarot is for fun and reflection.</p>
+</section>
+
+<section id="tarotRead" class="screen hidden">
+  <style>
+    .tcards{display:flex;justify-content:center;gap:10px;margin:14px 0 8px}
+    .tcard{display:block;perspective:900px;width:100%;aspect-ratio:2/3.1;border:0;background:none;padding:0;cursor:pointer}
+    .tin{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+    .tcard.flipped .tin{transform:rotateY(180deg)}
+    .tcard:not(.flipped):hover .tin{transform:translateY(-4px)}
+    .tf,.tb{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+    .tb{border:2px solid #f3d27a;display:grid;place-items:center;color:#f3d27a;font-size:34px;
+      background:radial-gradient(circle at 50% 38%,#6a3aa6,#1c1040 72%);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    .tb::before{content:"";position:absolute;inset:7px;border:1px solid rgba(243,210,122,.55);border-radius:8px}
+    .tb span{position:relative;text-shadow:0 0 14px rgba(243,210,122,.8)}
+    .tf{transform:rotateY(180deg);border:2px solid #f3d27a;color:#2a1458;text-align:center;
+      background:linear-gradient(160deg,#fff8e4,#f0dba6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 5px 8px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    .tf .rn{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.12em}
+    .tf .gl{font-size:clamp(34px,11vw,56px);line-height:1}
+    .tf .nm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:13px;line-height:1.15;min-height:2.3em;display:grid;place-items:center}
+    .tpos{display:block;text-align:center;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+    .tslot{flex:1 1 0;max-width:140px}
+    .tcards.one .tslot{max-width:190px}
+    #trAsk{text-align:center;color:var(--muted);margin:4px 0 0}
+    .rtext{margin-top:14px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .rhead .ps{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .rhead b{font-family:'Fraunces',Georgia,serif;font-size:20px;color:var(--accent)}
+    .rhead .tg{margin-left:auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;color:var(--ontint);background:var(--tc)}
+    .rtext .ks{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .rtext .sb{margin:2px 0 0;color:var(--accent2);font-size:13px;font-weight:700}
+    .rtext .bd{margin:10px 0 0;font-size:17px;line-height:1.5}
+    .bless{text-align:center;color:var(--accent2);font-weight:700;margin:22px 0 4px}
+    #tarotRead .btn{width:100%;margin-top:10px}
+  </style>
+  <button id="trBack" class="backlink">&larr; Tarot</button>
+  <p class="eyebrow" id="trKind" style="text-align:center;margin-top:8px"></p>
+  <p id="trAsk" class="hidden"></p>
+  <div id="trCards" class="tcards"></div>
+  <p class="fine" id="trHint" style="text-align:center;margin:0">Tap a card to turn it over.</p>
+  <div id="trTexts"></div>
+  <p id="trBless" class="bless hidden"></p>
+  <button id="trReveal" class="btn ghostbtn">Reveal all</button>
+  <button id="trAgain" class="btn big hidden">Draw again</button>
+</section>
+
+<section id="kohls" class="screen hidden">
+  <style>
+    #kohls .hero h1{font-size:26px}
+    #kohls .hero h1::before,#kohls .hero h1::after{content:none}
+    .coupon{position:relative;margin:16px 0;padding:16px 14px 14px;text-align:center;color:#3a1440;
+      background:linear-gradient(135deg,#fff4d9,#f4dcff);border:3px dashed #5a2346;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+    .coupon::before{content:"\2702";position:absolute;left:10px;top:-14px;font-size:22px;color:#fff;text-shadow:0 0 4px #000}
+    .coupon .cp-top{font:800 13px/1 Verdana,sans-serif;letter-spacing:.22em;color:#7a2460}
+    .coupon .cp-amt{font:800 64px/1.05 var(--hf);color:#5a2346;margin:4px 0 0}
+    .coupon .cp-for{font:700 15px/1.2 Verdana,sans-serif;color:#3a1440}
+    .coupon .cp-fine{font-size:11px;color:#6b4a6e;margin-top:8px}
+    .coupon.small .cp-amt{font-size:48px}
+    #kohls .btn{width:100%}
+    #kohls .best{margin:8px 0 0;text-align:center;color:var(--muted);font-size:13px}
+    #kohls details{padding:0}
+    #kohls summary{cursor:pointer;padding:12px;font-size:14px;color:#9fc2ff;text-decoration:underline}
+    #kcList{margin:0;padding:0 12px 12px 36px;font-size:13.5px;line-height:1.5;max-height:60vh;overflow:auto}
+    #kcList li{padding:3px 0;border-top:1px dotted rgba(205,184,242,.3)}
+    #kcList li span{color:var(--muted);font-size:12px}
+  </style>
+  <button id="kcBack" class="backlink">&larr; Playhouse</button>
+  <div class="hero">
+    <p class="eyebrow">&#9733; Special section &#9733;</p>
+    <h1>Songs that make me want to spend Kohl's Cash</h1>
+    <p class="sub">Name the song from a short clip. Every right answer earns pretend coupons.</p>
+  </div>
+  <div class="coupon">
+    <div class="cp-top">KOHL'S CASH</div>
+    <div class="cp-amt">$5</div>
+    <div class="cp-for">for every song you guess</div>
+    <div class="cp-fine">Not valid at any real store. Redeem at the register of your imagination.</div>
+  </div>
+  <button id="kcPlay" class="btn big">Start shopping (10 clips)</button>
+  <p class="best" id="kcBest"></p>
+  <div class="ms-box">
+    <div class="ms-h">The playlist</div>
+    <details>
+      <summary id="kcSum">See all the songs</summary>
+      <ol id="kcList"></ol>
+    </details>
+  </div>
+</section>
+
+<section id="albumArtists" class="screen hidden">
+  <button id="aaBack" class="backlink">&larr; Playhouse</button>
+  <header class="hero">
+    <p class="eyebrow">Album review</p>
+    <h1>Pick an artist</h1>
+    <p class="sub">Then choose an album and list every track in order.</p>
+  </header>
+  <div id="albumDecks" class="decks"></div>
+  <form id="albumCustomForm" class="custom">
+    <label for="albumCustomArtist">Or try another artist (needs internet)</label>
+    <div class="row">
+      <input id="albumCustomArtist" placeholder="e.g. Harry Styles" autocomplete="off">
+      <button class="btn small" type="submit">Go</button>
+    </div>
+  </form>
+</section>
+
+<section id="albumList" class="screen hidden">
+  <style>
+    .seg{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:14px 0 8px}
+    .seg button{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}
+    .seg button.on{background:var(--accent);color:var(--ontint)}
+    .albums{display:grid;gap:10px;margin-top:14px}
+    .alb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+    .alb img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.1);flex:none}
+    .alb .nm{font-weight:700;line-height:1.25}
+    .alb .mt{color:var(--muted);font-size:13px;margin-top:2px}
+    .alb .bs{margin-left:auto;font-size:12px;font-weight:700;color:var(--accent2);white-space:nowrap;padding-left:8px}
+    #alTitle{font-size:32px;margin-top:4px}
+  </style>
+  <button id="alBack" class="backlink">&larr; Artists</button>
+  <h2 id="alTitle"></h2>
+  <div class="seg" id="modeSeg"><button data-m="pick">Pick from a list</button><button data-m="type">From memory</button></div>
+  <p class="fine" id="modeNote" style="margin-top:6px"></p>
+  <div id="albums" class="albums"></div>
+</section>
+
+<section id="albumGame" class="screen hidden">
+  <style>
+    .abhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .abhead img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:rgba(255,255,255,.1);flex:none}
+    #abAlbum{font-family:var(--hf);font-size:20px;font-weight:700;line-height:1.2}
+    #abMeta{color:var(--muted);font-size:13px;margin-top:2px}
+    .slots{display:grid;gap:6px;margin:12px 0}
+    .slot{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;
+      border:1.5px solid var(--line);background:var(--card);min-height:48px;color:var(--ink);font:inherit}
+    .slot .no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);font-size:12px;font-weight:700;color:var(--muted)}
+    .slot .ti{flex:1;min-width:0;line-height:1.3}
+    .slot.empty{border-style:dashed;color:#8e86ad}
+    .slot.next{border-color:var(--accent);color:var(--accent)}
+    .slot.ok{border-color:var(--good);background:rgba(91,227,160,.14)}
+    .slot.bad{border-color:var(--bad);background:rgba(255,122,138,.10)}
+    .slot .fix{display:block;font-size:13px;color:var(--good);margin-top:3px}
+    .slot input{width:100%;background:transparent;border:0;color:var(--ink);font:inherit;outline:none;padding:6px 0}
+    .slot input::placeholder{color:#8e86ad}
+    .bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .song{padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px;color:var(--ink)}
+    .song:active{transform:scale(.97)}
+    .abctl{display:flex;gap:10px;margin-top:16px}
+    .abctl .btn{flex:1}
+    #abScore{margin:0 0 4px;font-size:17px}
+    #abBestNote{margin:0 0 14px;color:var(--accent2);font-weight:700;min-height:1em}
+    #abResult .btn{width:100%;margin-top:8px}
+  </style>
+  <div class="topbar">
+    <button id="abQuit" class="ghost" aria-label="Back to albums">&larr;</button>
+    <div class="deckname" id="abName"></div>
+    <div class="stats"><span id="abProg"></span></div>
+  </div>
+  <div class="abhead">
+    <img id="abArt" alt="Album art">
+    <div><div id="abAlbum"></div><div id="abMeta"></div></div>
+  </div>
+  <div id="abSlots" class="slots"></div>
+  <div id="abBankWrap">
+    <p class="fine" style="margin:0">Tap the songs in track order, starting with track 1. Tap a placed song to take it back.</p>
+    <div id="abBank" class="bank"></div>
+  </div>
+  <div class="abctl" id="abCtl">
+    <button id="abClear" class="btn ghostbtn">Clear</button>
+    <button id="abCheck" class="btn">Check my order</button>
+  </div>
+  <div id="abResult" class="reveal hidden">
+    <div id="abVerdict" class="verdict"></div>
+    <p id="abScore"></p>
+    <p id="abBestNote"></p>
+    <button id="abAgain" class="btn big">Try again</button>
+    <button id="abOther" class="btn ghostbtn">Pick another album</button>
+  </div>
+</section>
+
+</main>
+
+<audio id="audio" preload="auto" playsinline></audio>
+
+<style>
+  .btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;font-size:16px;background:var(--accent);color:var(--ontint)}
+  .btn.small{padding:12px 18px}
+  .btn.big{width:100%;padding:16px;font-size:18px}
+  .btn.ghostbtn{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .backlink{background:none;border:0;color:var(--muted);font-weight:700;padding:6px 0;font-size:15px}
+  .btn:not(:disabled):active{transform:scale(.98)}
+</style>
+
+<style id="myspace">
+body{font-family:Verdana,Tahoma,Geneva,sans-serif;font-size:14.5px;
+  background:
+    radial-gradient(ellipse 70% 60% at 100% 0%,rgba(127,108,156,.55),transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%,rgba(22,60,120,.55),transparent 70%),
+    linear-gradient(110deg,var(--bg1),var(--bg2)) fixed;}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{opacity:.75;background-size:330px 330px;background-image:
+  radial-gradient(1.3px 1.3px at 12% 18%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 78% 12%,#eadbff 55%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 33% 64%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 88% 72%,#ffd8ef 55%,transparent 60%),
+  radial-gradient(1px 1px at 55% 38%,#cfe0ff 55%,transparent 60%),radial-gradient(1.2px 1.2px at 22% 90%,#fff 55%,transparent 60%)}
+body::after{background-size:470px 470px;animation:twinkle 3.2s ease-in-out infinite alternate;background-image:
+  radial-gradient(1.6px 1.6px at 40% 22%,#ffe9a8 55%,transparent 60%),radial-gradient(1.3px 1.3px at 72% 55%,#fff 55%,transparent 60%),
+  radial-gradient(1.2px 1.2px at 8% 70%,#ffd0ec 55%,transparent 60%),radial-gradient(1.4px 1.4px at 90% 30%,#cfe0ff 55%,transparent 60%),
+  radial-gradient(1px 1px at 60% 90%,#fff 55%,transparent 60%)}
+@keyframes twinkle{from{opacity:.1}to{opacity:.95}}
+main{position:relative;z-index:1}
+h1,h2{font-family:var(--hf);letter-spacing:0}
+
+/* glitter titles */
+.hero h1,#alTitle,#saTitle,.logo{background:linear-gradient(90deg,#ff9ed6,#cdb8f2,#9fc2ff,#f2cf8a,#ff9ed6);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:glit 7s linear infinite;
+  filter:drop-shadow(2px 2px 0 rgba(0,0,0,.55))}
+@keyframes glit{to{background-position:300% 0}}
+.hero{padding:16px 0 12px;border-bottom:1px dotted var(--accent2);margin-bottom:6px}
+.hero h1{font-size:34px;line-height:1.1;font-weight:800;font-style:italic}
+.hero h1::before{content:"\2726 ";-webkit-text-fill-color:var(--gold)}
+.hero h1::after{content:" \2726";-webkit-text-fill-color:var(--gold)}
+.eyebrow{font-family:Verdana,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--gold)}
+.sub{font-size:14px;color:var(--muted)}
+.backlink{color:#9fc2ff;text-decoration:underline;font-weight:400;font-size:13px}
+.fine{font-size:11.5px}
+
+/* myspace boxes */
+.ms-box,.player,.reveal,.custom,.rtext,.chip,.slot,.opt,.alb,.deck,.song,.seg,.tchip,.lv,.btn,.topbar .ghost,.pill{border-radius:3px}
+.ms-box{margin-top:14px;border:2px solid var(--accent2);background:rgba(8,18,42,.84);box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.ms-h{padding:5px 10px;background:linear-gradient(90deg,#5a2346,#1c3a72);color:#fff;font:700 12px/1.3 Verdana,sans-serif;text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid var(--accent2)}
+.ms-b{padding:12px}
+.player,.reveal,.custom,.rtext{border:2px solid var(--accent2);background:rgba(8,18,42,.84);box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.chip{border:2px solid var(--line);background:rgba(8,18,42,.84);box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.deck{border:2px solid var(--dc);box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.deck b{font-style:italic}
+.deck .go{border-radius:3px;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.opt,.alb,.slot,.song{border:2px solid var(--line);background:rgba(8,18,42,.82);box-shadow:3px 3px 0 rgba(0,0,0,.4);font-family:Verdana,sans-serif}
+.song{font-size:13.5px}
+.opt{font-size:15px}
+.opt:not(:disabled):hover,.alb:hover,.deck:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:rgba(53,178,124,.2)}
+.slot.ok{border-color:var(--good);background:rgba(53,178,124,.2)}
+.slot.next{border-color:var(--accent);box-shadow:0 0 12px rgba(240,138,196,.55),3px 3px 0 rgba(0,0,0,.4)}
+.seg{border:2px solid var(--line);background:rgba(8,18,42,.84)}
+.seg button.on,.tchip.on{background:var(--accent);color:var(--ontint)}
+.tchip{border:2px solid var(--line);background:rgba(8,18,42,.82)}
+.pill{background:var(--accent);color:var(--ontint);box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.lv{border:1px solid var(--line)}
+.bar{border-radius:0;height:8px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.topbar .ghost{border:2px solid var(--line);background:rgba(8,18,42,.84)}
+.alb img{border-radius:2px;border:1px solid var(--line)}
+.spin{border-radius:50%}
+.shead{color:var(--gold)}
+
+/* buttons: shiny 2006 style */
+.btn{border:2px solid color-mix(in srgb,var(--accent),#fff 55%);color:var(--ontint);font-family:Verdana,sans-serif;font-weight:700;font-size:15px;
+  background:linear-gradient(color-mix(in srgb,var(--accent),#fff 50%),var(--accent) 50%,color-mix(in srgb,var(--accent),#000 14%) 52%,color-mix(in srgb,var(--accent),#fff 14%));
+  box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.5)}
+.btn.big{font-size:16px}
+.btn.ghostbtn{background:rgba(8,18,42,.84);color:var(--ink);border:2px solid var(--accent2)}
+.btn.ghostbtn:hover{border-color:var(--accent)}
+
+/* inputs */
+.row input,#tarotAsk,.slot input{font-family:Verdana,sans-serif;border:2px inset var(--accent2);border-radius:2px;background:rgba(5,12,30,.85)}
+.slot input{border:0;background:transparent}
+
+/* tarot tweaks */
+.tf{border-radius:4px}.tb{border-radius:4px}
+.bless{color:var(--gold)}
+
+/* special section on the hub */
+.special{border-color:var(--gold);background:linear-gradient(135deg,rgba(90,35,70,.9),rgba(11,37,69,.9))}
+.special .ms-h{background:linear-gradient(90deg,#8a5a14,#5a2346 50%,#1c3a72);color:#fff6d6;text-align:center;letter-spacing:.14em}
+.spbtn{display:flex;align-items:center;gap:12px;width:100%;padding:14px 12px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+.spic{flex:none;display:grid;place-items:center;width:58px;height:58px;font-size:30px;border:2px solid var(--gold);background:linear-gradient(145deg,#7a2460,#1c3a72);box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+.spbtn b{display:block;font-size:15px;line-height:1.25;color:var(--gold);text-decoration:underline}
+.spbtn small{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:var(--muted)}
+.spbtn:active .spic{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.5)}
+.coupon{border-radius:3px}
+
+/* sparkle cursor */
+#sparks{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+#sparks span{position:absolute;transform:translate(-50%,-50%);text-shadow:0 0 6px currentColor;animation:sparkfall .85s ease-out forwards}
+@keyframes sparkfall{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+</style>
+<style id="ios">
+/* iPhone / iOS Safari touches */
+html{background:#0b2545;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:rgba(240,138,196,.25);overscroll-behavior-y:none}
+/* 16px inputs so iOS does not zoom the page when a field is focused */
+input,textarea,select,.row input,#tarotAsk,.slot input,#customArtist,#albumCustomArtist{font-size:16px!important}
+button,a,summary,.opt,.deck,.alb,.song,.tchip,.spbtn{touch-action:manipulation;-webkit-touch-callout:none}
+button,.opt,.deck,.btn,.spbtn,.tf,.song,.alb{-webkit-user-select:none;user-select:none}
+/* notch and home bar safe areas (matters when added to the Home Screen) */
+main{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));
+  padding-left:calc(18px + env(safe-area-inset-left,0px));padding-right:calc(18px + env(safe-area-inset-right,0px))}
+/* Safari ignores background-attachment:fixed, so keep the sky on a fixed layer instead */
+@supports (-webkit-touch-callout:none){body{background-attachment:scroll}}
+</style>
+<script>
+(() => {
+'use strict';
+
+/* ---------- Settings you can edit ---------- */
+const CONFIG = {
+  rounds: 10,                // songs per game
+  levels: [1.5, 3, 6, 12],   // clip lengths in seconds; each wrong guess or "Longer clip" moves down the list
+  points: [4, 3, 2, 1],      // points for a correct answer at each clip length
+  country: 'US'              // Apple catalog storefront
+};
+
+const THEMES = {
+  home:   {bg1:'#0b2545', bg2:'#4a1d45', accent:'#f08ac4', accent2:'#cdb8f2'},
+  taylor: {bg1:'#241046', bg2:'#6b2a5e', accent:'#f29bd0', accent2:'#d7c3ff'},
+  nkotb:  {bg1:'#0b1f3d', bg2:'#5a1b4a', accent:'#ff74b4', accent2:'#8fc4ff'},
+  onedir: {bg1:'#0b2a4f', bg2:'#3d3a85', accent:'#a5c4ff', accent2:'#f2b6d6'},
+  mix:    {bg1:'#142a5a', bg2:'#5b2468', accent:'#c8a2f0', accent2:'#f5b8d8'},
+  tarot:  {bg1:'#0e1f46', bg2:'#4a1a4f', accent:'#f0cf86', accent2:'#cdb8f2'},
+  kohls:  {bg1:'#1d1247', bg2:'#7a2460', accent:'#ff8fc7', accent2:'#f2cf8a'},
+  custom: {bg1:'#16284d', bg2:'#4a2a63', accent:'#e08fc2', accent2:'#b9c8ff'}
+};
+
+/* ---------- Decks: add a new artist by adding one line ---------- */
+const DECKS = [
+  {id:'taylor', name:'Taylor Swift',          tag:'Every era',       artist:'Taylor Swift',          theme:THEMES.taylor},
+  {id:'nkotb',  name:'New Kids on the Block', tag:'Throwback jams',  artist:'New Kids On The Block', theme:THEMES.nkotb},
+  {id:'onedir', name:'One Direction',         tag:'Fan favorites',   artist:'One Direction',         theme:THEMES.onedir}
+];
+function norm0(s){ return (s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,''); }
+/* The playlist "Songs that make me want to spend Kohl's Cash": [title, artist] */
+const KOHLS = [["That's the Way It Is","Céline Dion"],["Bubbly","Colbie Caillat"],["Put Your Records On","Corinne Bailey Rae"],["Love Song","Sara Bareilles"],["Haven't Met You Yet","Michael Bublé"],["Ordinary Day","Vanessa Carlton"],["Clocks","Coldplay"],["The Game of Love","Santana"],["100 Years","Five for Fighting"],["Call Me Maybe","Carly Rae Jepsen"],["I'm Yours","Jason Mraz"],["Hey, Soul Sister","Train"],["King of Anything","Sara Bareilles"],["You Found Me","The Fray"],["Over My Head (Cable Car)","The Fray"],["Never Say Never","The Fray"],["The Reason","Hoobastank"],["Chasing Cars","Snow Patrol"],["A New Day Has Come","Céline Dion"],["Chasing Pavements","Adele"],["Fidelity","Regina Spektor"],["Shut Up and Dance","WALK THE MOON"],["Unwritten","Natasha Bedingfield"],["Love Me Like You Do","Ellie Goulding"],["Rolling in the Deep","Adele"],["Ho Hey","The Lumineers"],["Begin Again","Taylor Swift"],["Fireflies","Owl City"],["Just the Way You Are","Bruno Mars"],["Happy","Pharrell Williams"],["Can't Stop the Feeling!","Justin Timberlake"],["Unwell","Matchbox Twenty"],["Lonely No More","Rob Thomas"],["Smooth","Santana"],["Bleeding Love","Leona Lewis"],["Keep Your Head Up","Andy Grammer"],["Fine By Me","Andy Grammer"],["Brighter Than the Sun","Colbie Caillat"],["Stuck Like Glue","Sugarland"],["Who Says You Can't Go Home","Bon Jovi"],["Need You Now","Lady Antebellum"],["Breakaway","Kelly Clarkson"],["Sunday Morning","Maroon 5"],["She Will Be Loved","Maroon 5"],["Riptide","Vance Joy"],["Suddenly I See","KT Tunstall"],["Black Horse and the Cherry Tree","KT Tunstall"],["Everywhere","Michelle Branch"],["Don't Know Why","Norah Jones"],["Waiting On the World to Change","John Mayer"],["Ex's & Oh's","Elle King"],["Drops of Jupiter (Tell Me)","Train"],["Beautiful Day","U2"],["I Don't Want to Be","Gavin DeGraw"],["Chariot","Gavin DeGraw"],["Tongue Tied","Grouplove"],["Lights","Ellie Goulding"],["So Yesterday","Hilary Duff"],["Golden","Harry Styles"],["The Way I Am","Ingrid Michaelson"],["White Houses","Vanessa Carlton"],["Sometimes","Britney Spears"],["Lovefool","The Cardigans"],["Crush","Jennifer Paige"],["Hey There Delilah","Plain White T's"],["Photograph","Nickelback"],["Hanging By a Moment","Lifehouse"],["Dare You to Move","Switchfoot"],["We Are Young","fun."],["Sugar","Maroon 5"],["Firework","Katy Perry"],["Roar","Katy Perry"],["The Lazy Song","Bruno Mars"],["Moves Like Jagger","Maroon 5"],["Life Is a Highway","Rascal Flatts"],["Royals","Lorde"],["We Are Never Ever Getting Back Together","Taylor Swift"],["Bitter Sweet Symphony","The Verve"],["Beautiful","Christina Aguilera"],["I'm Like a Bird","Nelly Furtado"],["I Try","Macy Gray"],["Can't Get You Out of My Head","Kylie Minogue"],["Thank You","Dido"],["Crazy","Gnarls Barkley"],["You Know I'm No Good","Amy Winehouse"],["Viva La Vida","Coldplay"],["Here Without You","3 Doors Down"],["If I Were a Boy","Beyoncé"],["You're Beautiful","James Blunt"],["Bad Day","Daniel Powter"],["Somewhere Only We Know","Keane"],["This Love","Maroon 5"],["Stop and Stare","OneRepublic"],["Counting Stars","OneRepublic"],["Good Life","OneRepublic"],["Breathe","Faith Hill"],["Wherever You Will Go","The Calling"],["Apologize","Timbaland"],["Jar of Hearts","Christina Perri"],["Someone Like You","Adele"],["Only Wanna Be with You","Hootie & The Blowfish"],["Wake Up","Hanson"],["The Way You Love Me","Faith Hill"],["This Kiss","Faith Hill"],["You're Still the One","Shania Twain"],["Miracles Happen (When You Believe)","Myra"],["Beautiful Soul","Jesse McCartney"],["It's Been Awhile","Staind"],["You and Me","Lifehouse"],["Scars","Papa Roach"],["It's Not Over","Daughtry"],["Ocean Avenue","Yellowcard"],["Big Yellow Taxi","Counting Crows"]];
+const KOHLS_DECK = {id:'kohls', name:"Kohl's Cash songs", tag:'', artist:'', theme:THEMES.kohls};
+const KOHLS_STUBS = KOHLS.map(r => ({key: norm0(r[0]), title: r[0], artist: r[1], deck:'kohls'}));
+const KOHLS_PER_SONG = 5;
+const MIX = {id:'mix', name:'Mix it up', tag:'All three, shuffled together', theme:THEMES.mix};
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const audio = $('#audio');
+const MAXPTS = () => state.rounds * CONFIG.points[0];
+
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const norm = s => (s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'');
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('hidden', el.id !== id));
+  window.scrollTo(0,0);
+}
+function setTheme(t){
+  const r = document.documentElement.style;
+  r.setProperty('--bg1', t.bg1); r.setProperty('--bg2', t.bg2);
+  r.setProperty('--accent', t.accent); r.setProperty('--accent2', t.accent2);
+}
+function bestKey(id){ return 'nts-best-' + id; }
+function getBest(id){ try { return parseInt(localStorage.getItem(bestKey(id)) || '0', 10) || 0; } catch(e){ return 0; } }
+function setBest(id, v){ try { localStorage.setItem(bestKey(id), String(v)); } catch(e){} }
+
+/* ---------- Music catalog (Apple's free iTunes Search API) ---------- */
+function jsonp(url){
+  return new Promise((resolve, reject) => {
+    const cb = 'nts' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); reject(new Error('timeout')); }, 12000);
+    window[cb] = d => { done(); resolve(d); };
+    s.onerror = () => { done(); reject(new Error('jsonp')); };
+    s.src = url + '&callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+async function getJSON(url){
+  try { const r = await fetch(url); if (!r.ok) throw new Error('http'); return await r.json(); }
+  catch(e){ return jsonp(url); }
+}
+
+const BAD = /\b(live|remix|remixes|karaoke|instrumental|acoustic|demo|voice memo|commentary|tribute|made famous|originally|in the style of|lullaby|versions of|medley|megamix|cappella|sessions?|rehearsal|stripped|unplugged|piano|orchestra|ukulele|rendition|workout|cover)\b/i;
+
+function cleanTitle(t){
+  return t
+    .replace(/\s*[\(\[][^\)\]]*(taylor.?s version|from the vault|feat\.?|ft\.?|version|remaster|deluxe|edit|single|bonus|radio|explicit|clean|soundtrack|from )[^\)\]]*[\)\]]/ig, '')
+    .replace(/\s+-\s+(from|single|radio|remaster|.*version|.*edit|.*mix).*$/i, '')
+    .trim();
+}
+
+/* ---------- Demo deck: made-up melodies generated in the browser, no internet needed ---------- */
+const DEMO = {id:'demo', name:'Demo deck', tag:'Made-up tunes', artist:'Demo Band', theme:THEMES.custom};
+const DEMO_TITLES = ['Blue Lantern','Quiet Orbit','Maple Static','Glass Harbor','Velvet Rain','Copper Skyline','Tin Moon','Wild Signal'];
+
+function makeTune(seed){
+  const SR = 11025, secs = 30, n = SR * secs;
+  let r = seed * 7919 + 13;
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const root = [220, 246.94, 261.63, 293.66, 329.63, 196, 174.61, 233.08][seed % 8];
+  const sc = seed % 2 ? [0,2,4,7,9,12,14,16] : [0,3,5,7,10,12,15,17];
+  const beat = 0.17 + (seed % 5) * 0.045;
+  const wave = seed % 3;
+  const data = new Int16Array(n);
+  let t = 0, idx = Math.floor(rnd() * sc.length), step = 0;
+  while (t < secs){
+    idx = Math.max(0, Math.min(sc.length - 1, idx + Math.floor(rnd() * 5) - 2));
+    const dur = beat * (rnd() < 0.3 ? 2 : 1);
+    const f = root * Math.pow(2, sc[idx] / 12);
+    const start = Math.floor(t * SR), len = Math.floor(dur * SR * 0.95);
+    for (let k = 0; k < len && start + k < n; k++){
+      const ph = 2 * Math.PI * f * k / SR;
+      const v = wave === 0 ? Math.sin(ph)
+              : wave === 1 ? (Math.sin(ph) + 0.4 * Math.sin(3 * ph) + 0.2 * Math.sin(5 * ph)) / 1.4
+              : (2 / Math.PI) * Math.asin(Math.sin(ph));
+      data[start + k] += v * Math.min(1, k / 200) * Math.exp(-3 * k / (dur * SR)) * 8000;
+    }
+    if (step % 4 === 0){
+      const bl = Math.floor(beat * 4 * SR), bf = root / 2 * (step % 8 === 0 ? 1 : 1.335);
+      for (let k = 0; k < bl && start + k < n; k++){
+        data[start + k] += Math.sin(2 * Math.PI * bf * k / SR) * Math.exp(-2 * k / bl) * 6000;
+      }
+    }
+    t += dur; step++;
+  }
+  const buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+  const w = (o, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, SR, true); dv.setUint32(28, SR * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+  w(36, 'data'); dv.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) dv.setInt16(44 + i * 2, data[i], true);
+  return URL.createObjectURL(new Blob([buf], {type:'audio/wav'}));
+}
+function demoSongs(){
+  return DEMO_TITLES.map((title, k) => ({
+    key: norm(title), title, deck:'demo', artist:'Demo Band', album:'Demo Album',
+    art:'', preview: makeTune(k + 1), link:''
+  }));
+}
+
+const songCache = {};
+async function loadDeckSongs(deck){
+  if (deck.id === 'demo' && !songCache.demo) songCache.demo = demoSongs();
+  if (songCache[deck.id]) return songCache[deck.id];
+  const want = norm(deck.artist);
+  const base = 'https://itunes.apple.com/search?media=music&entity=song&limit=200&country=' + CONFIG.country +
+               '&term=' + encodeURIComponent(deck.artist);
+  const settled = await Promise.allSettled([getJSON(base + '&attribute=artistTerm'), getJSON(base)]);
+  if (settled.every(s => s.status === 'rejected')) throw new Error('network');
+  const raw = settled.flatMap(s => s.status === 'fulfilled' ? (s.value.results || []) : []);
+  const seen = new Set(), out = [];
+  for (const r of raw){
+    if (r.kind !== 'song' || !r.previewUrl || !r.trackName) continue;
+    const a = norm(r.artistName);
+    if (!(a.startsWith(want) || a.endsWith(want))) continue;
+    if (deck.albumRx && !deck.albumRx.test(r.collectionName || '')) continue;
+    const extras = ((r.trackName.match(/[\(\[][^\)\]]*[\)\]]|\s-\s.*$/g)) || []).join(' ');
+    if (BAD.test(extras + ' ' + (r.collectionName || '') + ' ' + r.artistName)) continue;
+    const title = cleanTitle(r.trackName);
+    const key = norm(title);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      key, title, deck: deck.id,
+      artist: r.artistName, album: r.collectionName || '',
+      art: (r.artworkUrl100 || '').replace('100x100', '400x400'),
+      preview: r.previewUrl.replace(/^http:/, 'https:'),
+      link: r.trackViewUrl || ''
+    });
+  }
+  if (out.length) songCache[deck.id] = out;
+  return out;
+}
+
+/* ---------- Game state ---------- */
+const state = {
+  deck:null, rounds:10, pool:[], pools:{}, queue:[], i:0, done:0,
+  score:0, correct:0, streak:0, bestStreak:0,
+  q:null, options:[], level:0, wrong:new Set(), answered:false, start:null, first:true
+};
+let raf = 0, clip = false;
+
+/* ---------- Screens: hub and song picker ---------- */
+let onDemo = null, onBack = null;
+
+function deckCard(d, bestText, onClick){
+  const b = document.createElement('button');
+  b.className = 'deck';
+  b.style.setProperty('--d1', d.theme.bg1);
+  b.style.setProperty('--d2', d.theme.bg2);
+  b.style.setProperty('--dc', d.theme.accent);
+  b.innerHTML = '<div><b></b><span class="t"></span></div><div style="display:flex;align-items:center;gap:12px"><span class="best"></span><span class="go">&#9654;</span></div>';
+  b.querySelector('b').textContent = d.name;
+  b.querySelector('.t').textContent = d.tag;
+  b.querySelector('.best').textContent = bestText || '';
+  b.addEventListener('click', onClick);
+  return b;
+}
+const MOODS = ['\u{1F49C} enchanted', '\u{1F52E} mystical', '\u{1F56F}\uFE0F cozy', '\u{1F3B6} singing in the car', '\u2728 sparkly', '\u{1F319} dreamy', '\u{1F4FC} plotting a mixtape', '\u{1F9D9}\u200D\u2640\uFE0F brewing tea'];
+const ARTIST_NAMES = {taylor:'Taylor Swift', nkotb:'New Kids on the Block', onedir:'One Direction'};
+let viewCount = 1;
+try { viewCount = (parseInt(localStorage.getItem('nts-views') || '0', 10) || 0) + 1; localStorage.setItem('nts-views', String(viewCount)); } catch(e){}
+function refreshProfile(){
+  $('#pfMood').textContent = MOODS[Math.floor(Math.random() * MOODS.length)];
+  $('#pfViews').textContent = String(viewCount).padStart(6, '0');
+  if (Math.random() < .5){
+    const r = KOHLS[Math.floor(Math.random() * KOHLS.length)];
+    $('#nowPlaying').textContent = r[1] + ' - ' + r[0];
+    return;
+  }
+  const keys = Object.keys(BUILTIN), k = keys[Math.floor(Math.random() * keys.length)];
+  const albums = BUILTIN[k], al_ = albums[Math.floor(Math.random() * albums.length)];
+  const t = al_.tracks[Math.floor(Math.random() * al_.tracks.length)];
+  $('#nowPlaying').textContent = (ARTIST_NAMES[k] || '') + ' - ' + cleanTitle(Array.isArray(t) ? t[0] : t);
+}
+function renderHub(){
+  audio.pause(); clip = false;
+  setTheme(THEMES.home);
+  refreshProfile();
+  show('hub');
+}
+
+/* sparkle trail on the mouse, little bursts on every tap */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = document.createElement('div'); layer.id = 'sparks'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  const COLORS = ['#ff9ed6', '#cdb8f2', '#9fc2ff', '#f2cf8a', '#ffffff'];
+  let last = 0;
+  function spark(x, y, big){
+    const sp = document.createElement('span');
+    sp.textContent = Math.random() < .5 ? '\u2726' : '\u2727';
+    sp.style.left = x + 'px'; sp.style.top = y + 'px';
+    sp.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    sp.style.fontSize = ((big ? 12 : 8) + Math.random() * 8) + 'px';
+    sp.style.setProperty('--dx', (Math.random() * 44 - 22) + 'px');
+    sp.style.setProperty('--dy', (Math.random() * 34 + 8) + 'px');
+    layer.appendChild(sp);
+    setTimeout(() => sp.remove(), 900);
+  }
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const n = Date.now(); if (n - last < 50) return; last = n;
+    spark(e.clientX, e.clientY, false);
+  });
+  addEventListener('pointerdown', e => { for (let i = 0; i < 7; i++) spark(e.clientX, e.clientY, true); });
+})();
+function renderSongs(){
+  audio.pause(); clip = false;
+  setTheme(THEMES.home);
+  const grid = $('#decks'); grid.innerHTML = '';
+  [...DECKS, MIX].forEach(d => {
+    const best = getBest(d.id);
+    grid.appendChild(deckCard(d, best ? 'Best ' + best : '', () => pickDeck(d)));
+  });
+  show('home');
+}
+
+/* ---------- Start a game ---------- */
+async function startDeck(deck){
+  state.kohls = false;
+  state.deck = deck;
+  state.picker = BUILTIN[deck.id] ? deck : null;
+  onDemo = () => startDeck(DEMO); onBack = leaveSongs;
+  setTheme(deck.theme);
+  show('loading');
+  $('#loadSpin').classList.remove('hidden');
+  $('#loadText').classList.remove('hidden');
+  $('#loadErr').classList.add('hidden');
+  $('#loadBack').classList.add('hidden');
+  $('#loadDemo').classList.add('hidden');
+  $('#loadText').textContent = deck.id === 'mix' ? 'Gathering songs...' : 'Finding ' + deck.name + ' songs...';
+  try {
+    const pools = {};
+    let pool;
+    if (deck.id === 'mix'){
+      const parts = await Promise.all(DECKS.map(loadDeckSongs));
+      DECKS.forEach((d, k) => { if (parts[k].length >= 4) pools[d.id] = parts[k]; });
+      pool = Object.values(pools).flat();
+    } else {
+      pool = await loadDeckSongs(deck);
+      pools[deck.id] = pool;
+    }
+    if (pool.length < 4) throw new Error('few');
+    state.pool = pool; state.pools = pools;
+    beginRun();
+  } catch(e){
+    $('#loadSpin').classList.add('hidden');
+    $('#loadText').classList.add('hidden');
+    $('#loadErr').textContent = e.message === 'few'
+      ? "Couldn't find enough songs with previews for that artist. Try another one."
+      : "Couldn't reach the music catalog. This happens without internet, or inside a chat app's preview. Open the page in a regular browser, or try demo mode.";
+    $('#loadErr').classList.remove('hidden');
+    $('#loadDemo').classList.remove('hidden');
+    $('#loadBack').classList.remove('hidden');
+  }
+}
+
+/* ---------- Guess the song: every era, or one album ---------- */
+function leaveSongs(){ if (state.kohls) openKohls(); else if (state.picker) openSongAlbums(state.picker); else renderSongs(); }
+function pickDeck(d){ if (BUILTIN[d.id]) openSongAlbums(d); else startDeck(d); }
+
+function openSongAlbums(deck){
+  audio.pause(); clip = false;
+  setTheme(deck.theme);
+  $('#saTitle').textContent = deck.name;
+  const era = $('#saEra'); era.innerHTML = '';
+  const eb = getBest(deck.id);
+  era.appendChild(deckCard({name:'Every era', tag:'Songs from all their albums', theme:deck.theme}, eb ? 'Best ' + eb : '', () => startDeck(deck)));
+  const box = $('#saAlbums'); box.innerHTML = '';
+  BUILTIN[deck.id].forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'alb';
+    b.innerHTML = '<div><div class="nm"></div><div class="mt"></div></div>';
+    b.querySelector('.nm').textContent = a.name;
+    b.querySelector('.mt').textContent = a.tracks.length + ' songs \u00b7 ' + a.year;
+    const best = getBest(a.id);
+    if (best){
+      const sp = document.createElement('span');
+      sp.className = 'bs'; sp.textContent = 'Best ' + best;
+      b.appendChild(sp);
+    }
+    b.addEventListener('click', () => startAlbumSongs(deck, a));
+    box.appendChild(b);
+  });
+  show('songAlbums');
+}
+
+const albumSongCache = {};
+async function loadAlbumSongs(deck, album){
+  if (albumSongCache[album.id]) return albumSongCache[album.id];
+  const want = norm(deck.artist);
+  const keys = new Set();
+  album.tracks.forEach(t => trackKeys(t).forEach(k => keys.add(k)));
+  const base = 'https://itunes.apple.com/search?media=music&entity=song&limit=200&country=' + CONFIG.country;
+  const settled = await Promise.allSettled([
+    getJSON(base + '&term=' + encodeURIComponent(deck.artist + ' ' + album.name)),
+    getJSON(base + '&attribute=albumTerm&term=' + encodeURIComponent(album.name)),
+    loadDeckSongs(deck)
+  ]);
+  if (settled.every(x => x.status === 'rejected')) throw new Error('network');
+  const raw = settled.slice(0, 2).flatMap(x => x.status === 'fulfilled' ? (x.value.results || []) : []);
+  const seen = new Set(), out = [];
+  for (const r of raw){
+    if (r.kind !== 'song' || !r.previewUrl || !r.trackName) continue;
+    const a = norm(r.artistName);
+    if (!(a.startsWith(want) || a.endsWith(want))) continue;
+    if (deck.albumRx && !deck.albumRx.test(r.collectionName || '')) continue;
+    const extras = ((r.trackName.match(/[\(\[][^\)\]]*[\)\]]|\s-\s.*$/g)) || []).join(' ');
+    if (BAD.test(extras + ' ' + (r.collectionName || '') + ' ' + r.artistName)) continue;
+    const title = cleanTitle(r.trackName);
+    const key = norm(title);
+    if (!key || seen.has(key) || !keys.has(key)) continue;
+    seen.add(key);
+    out.push({
+      key, title, deck: deck.id,
+      artist: r.artistName, album: r.collectionName || '',
+      art: (r.artworkUrl100 || '').replace('100x100', '400x400'),
+      preview: r.previewUrl.replace(/^http:/, 'https:'),
+      link: r.trackViewUrl || ''
+    });
+  }
+  if (settled[2].status === 'fulfilled'){
+    for (const sg of settled[2].value){
+      if (keys.has(sg.key) && !seen.has(sg.key)){ seen.add(sg.key); out.push(sg); }
+    }
+  }
+  if (out.length >= 4) albumSongCache[album.id] = out;
+  return out;
+}
+
+async function startAlbumSongs(deck, album){
+  const adeck = {id:album.id, name:album.name.length < 4 ? deck.name + ' ' + album.name : album.name, tag:'', artist:deck.artist, theme:deck.theme};
+  state.kohls = false;
+  state.deck = adeck; state.picker = deck;
+  onDemo = () => startDeck(DEMO); onBack = () => openSongAlbums(deck);
+  setTheme(deck.theme);
+  showLoading('Finding songs from ' + album.name + '...');
+  try {
+    const pool = await loadAlbumSongs(deck, album);
+    if (pool.length < 4) throw new Error('few');
+    state.pool = pool; state.pools = {[deck.id]: pool};
+    beginRun();
+  } catch(e){
+    loadFail(e.message === 'few' ? "Couldn't find enough song previews for that album. Try another album, or Every era." : NET_MSG);
+  }
+}
+
+/* ---------- Kohl's Cash songs: one search per song, only the ones in this round ---------- */
+const kohlsCache = {};
+async function resolveKohls(row){
+  const title = row[0], artist = row[1], key = norm0(title);
+  if (key in kohlsCache) return kohlsCache[key];
+  const url = 'https://itunes.apple.com/search?media=music&entity=song&limit=12&country=' + CONFIG.country +
+              '&term=' + encodeURIComponent(title + ' ' + artist);
+  const data = await getJSON(url);            // a network failure rejects, so the caller can tell it apart from "no match"
+  const wantA = norm0(artist), wantT = key;
+  let best = null, bestScore = 0;
+  for (const r of (data.results || [])){
+    if (r.kind !== 'song' || !r.previewUrl || !r.trackName) continue;
+    const a = norm0(r.artistName);
+    if (!a.startsWith(wantA)) continue;
+    const extras = ((r.trackName.match(/[\(\[][^\)\]]*[\)\]]|\s-\s.*$/g)) || []).join(' ');
+    if (BAD.test(extras + ' ' + (r.collectionName || '') + ' ' + r.artistName)) continue;
+    const t = norm0(cleanTitle(r.trackName));
+    let score = 0;
+    if (t === wantT) score = 3;
+    else if (t.length >= 5 && wantT.length >= 5 && (t.startsWith(wantT) || wantT.startsWith(t))) score = 1;
+    if (!score) continue;
+    if (a === wantA) score += 1;
+    if (/\b(hits|best of|essentials|collection|anthology|classics|now that|#1|playlist)\b/i.test(r.collectionName || '')) score -= .5;
+    if (score > bestScore){ bestScore = score; best = r; }
+  }
+  const out = best ? {
+    key, title, deck:'kohls',
+    artist: best.artistName, album: best.collectionName || '',
+    art: (best.artworkUrl100 || '').replace('100x100', '400x400'),
+    preview: best.previewUrl.replace(/^http:/, 'https:'),
+    link: best.trackViewUrl || ''
+  } : null;
+  kohlsCache[key] = out;
+  return out;
+}
+async function loadKohlsRound(){
+  const order = shuffle(KOHLS);
+  const got = [];
+  let idx = 0, failed = 0, tried = 0;
+  while (got.length < CONFIG.rounds && idx < order.length && idx < 44){
+    const need = CONFIG.rounds - got.length;
+    const batch = order.slice(idx, idx + need + 3); idx += batch.length;
+    const res = await Promise.allSettled(batch.map(resolveKohls));
+    res.forEach(r => { tried++; if (r.status === 'fulfilled'){ if (r.value) got.push(r.value); } else failed++; });
+    if (failed === tried) throw new Error('network');
+  }
+  return got;
+}
+function openKohls(){
+  audio.pause(); clip = false;
+  state.kohls = false;
+  setTheme(THEMES.kohls);
+  const best = getBest('kohls');
+  $('#kcBest').textContent = best ? 'Best so far: ' + best + ' pts' : '';
+  $('#kcSum').textContent = 'See all ' + KOHLS.length + ' songs';
+  const ol = $('#kcList');
+  if (!ol.children.length){
+    KOHLS.forEach(r => {
+      const li = document.createElement('li');
+      li.innerHTML = '<b></b> <span></span>';
+      li.querySelector('b').textContent = r[0];
+      li.querySelector('span').textContent = r[1];
+      ol.appendChild(li);
+    });
+  }
+  show('kohls');
+}
+async function startKohls(){
+  Object.assign(state, {deck: KOHLS_DECK, picker: null, kohls: true});
+  onDemo = () => startDeck(DEMO); onBack = openKohls;
+  setTheme(KOHLS_DECK.theme);
+  showLoading("Filling the cart with songs...");
+  try {
+    const got = await loadKohlsRound();
+    if (got.length < 4) throw new Error('few');
+    state.pool = got; state.pools = {kohls: KOHLS_STUBS};
+    beginRun();
+  } catch(e){
+    loadFail(e.message === 'few' ? "Couldn't find enough song previews right now. Give it a minute and try again." : NET_MSG);
+  }
+}
+
+function beginRun(){
+  Object.assign(state, {rounds: Math.min(CONFIG.rounds, state.pool.length), queue: shuffle(state.pool), i:0, done:0, score:0, correct:0, streak:0, bestStreak:0, first:true});
+  $('#gDeck').textContent = state.deck.name;
+  show('game');
+  nextRound();
+}
+
+/* ---------- Rounds ---------- */
+function nextRound(){
+  if (state.done >= state.rounds || state.i >= state.queue.length) return finish();
+  const q = state.queue[state.i++];
+  const pool = state.pools[q.deck] || state.pool;
+  const distract = shuffle(pool.filter(s => s.key !== q.key)).slice(0, 3);
+  Object.assign(state, {q, level:0, wrong:new Set(), answered:false, start:null, options:shuffle([q, ...distract])});
+
+  clip = false; cancelAnimationFrame(raf); audio.pause();
+  audio.src = q.preview; audio.load();
+
+  $('#reveal').classList.add('hidden');
+  $('#fill').style.width = '0';
+  $('#status').textContent = state.first ? 'Tap Play clip to hear the first snippet.' : '';
+  $('#play').textContent = 'Play clip';
+  renderHud(); renderLevels(); renderOptions();
+  if (!state.first) playSnippet();
+  state.first = false;
+}
+
+function renderHud(){
+  $('#gRound').textContent = 'Song ' + Math.min(state.done + 1, state.rounds) + '/' + state.rounds;
+  $('#gScore').textContent = state.score + ' pts';
+  $('#gStreak').textContent = state.streak >= 2 ? state.streak + ' in a row' : '';
+  $('#longer').disabled = state.answered || state.level >= CONFIG.levels.length - 1;
+  $('#longer').classList.toggle('hidden', state.answered);
+}
+function renderLevels(){
+  const box = $('#levels'); box.innerHTML = '';
+  CONFIG.levels.forEach((len, k) => {
+    const d = document.createElement('div');
+    d.className = 'lv' + (k === state.level ? ' on' : k < state.level ? ' past' : '');
+    d.textContent = len + 's';
+    box.appendChild(d);
+  });
+  $('#levels').classList.toggle('hidden', state.answered);
+}
+function renderOptions(){
+  const box = $('#options'); box.innerHTML = '';
+  state.options.forEach((s, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.dataset.key = s.key;
+    b.innerHTML = '<span class="n"></span><span class="tx"></span>';
+    b.querySelector('.n').textContent = k + 1;
+    b.querySelector('.tx').textContent = s.title;
+    b.addEventListener('click', () => guess(s, b));
+    box.appendChild(b);
+  });
+}
+
+/* ---------- Audio snippets ---------- */
+function ensureStart(){
+  if (state.start != null) return;
+  const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+  const max = Math.max(0, dur - CONFIG.levels[CONFIG.levels.length - 1] - 1);
+  state.start = max > 1 ? 1 + Math.random() * (max - 1) : 0;
+}
+function playSnippet(){
+  if (!state.q || state.answered) return;
+  ensureStart();
+  cancelAnimationFrame(raf);
+  const seek = () => { try { audio.currentTime = state.start; } catch(e){} };
+  if (audio.readyState >= 1) seek(); else audio.addEventListener('loadedmetadata', seek, {once:true});
+  clip = true;
+  const p = audio.play();
+  if (p && p.catch) p.catch(() => { clip = false; $('#status').textContent = 'Tap Play clip to start.'; });
+  $('#play').textContent = 'Replay';
+  raf = requestAnimationFrame(tick);
+}
+function tick(){
+  if (!clip) return;
+  const len = CONFIG.levels[state.level];
+  const t = audio.currentTime - state.start;
+  $('#fill').style.width = (Math.max(0, Math.min(1, t / len)) * 100) + '%';
+  if (t >= len){ audio.pause(); clip = false; return; }
+  raf = requestAnimationFrame(tick);
+}
+audio.addEventListener('play',  () => $('#player').classList.add('playing'));
+audio.addEventListener('pause', () => $('#player').classList.remove('playing'));
+audio.addEventListener('ended', () => { clip = false; $('#player').classList.remove('playing'); });
+audio.addEventListener('error', () => {
+  if (!state.q || state.answered) return;
+  $('#status').textContent = "That clip wouldn't load, so here's a different song.";
+  state.i = Math.min(state.i, state.queue.length);
+  nextRound();
+});
+
+/* ---------- Guessing ---------- */
+function guess(song, btn){
+  if (state.answered) return;
+  if (song.key === state.q.key){
+    const pts = CONFIG.points[state.level];
+    state.score += pts; state.correct++; state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    btn.classList.add('right');
+    reveal(true, pts);
+    return;
+  }
+  btn.disabled = true; btn.classList.add('wrong');
+  state.wrong.add(song.key);
+  state.streak = 0;
+  if (state.level >= CONFIG.levels.length - 1 || state.wrong.size >= 3){
+    reveal(false, 0);
+  } else {
+    state.level++;
+    $('#status').textContent = 'Not quite. Here is a longer clip.';
+    renderHud(); renderLevels();
+    playSnippet();
+  }
+}
+function reveal(ok, pts){
+  state.answered = true; state.done++;
+  clip = false; cancelAnimationFrame(raf);
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.key === state.q.key) b.classList.add('right');
+  });
+  const v = $('#verdict');
+  v.className = 'verdict' + (ok ? ' ok' : '');
+  v.textContent = ok ? 'Got it! +' + pts + (pts === 1 ? ' pt' : ' pts') : 'It was...';
+  const art = $('#art');
+  art.style.display = state.q.art ? '' : 'none';
+  art.onerror = () => { art.style.display = 'none'; };
+  art.src = state.q.art || '';
+  $('#rTitle').textContent = state.q.title;
+  $('#rMeta').textContent = state.q.artist + (state.q.album ? ' · ' + state.q.album : '');
+  const link = $('#rLink');
+  if (state.q.link){ link.href = state.q.link; link.classList.remove('hidden'); } else link.classList.add('hidden');
+  $('#next').textContent = state.done >= state.rounds ? 'See results' : 'Next song';
+  $('#reveal').classList.remove('hidden');
+  $('#status').textContent = '';
+  $('#play').textContent = 'Pause';
+  renderHud(); renderLevels();
+  // keep the music going so the answer gets a proper listen
+  if (audio.paused) { try { audio.currentTime = state.start || 0; } catch(e){} }
+  const p = audio.play(); if (p && p.catch) p.catch(() => {});
+  $('#fill').style.width = '0';
+  setTimeout(() => $('#reveal').scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+}
+
+/* ---------- Results ---------- */
+function finish(){
+  audio.pause(); clip = false;
+  const id = state.deck.id, max = MAXPTS();
+  const prev = getBest(id);
+  if (state.score > prev) setBest(id, state.score);
+  const pct = state.score / max;
+  $('#resDeck').textContent = state.deck.name;
+  $('#toHome').textContent = state.kohls ? 'Back to the playlist' : state.picker ? 'Pick another album' : 'Pick another deck';
+  $('#resScore').textContent = state.score;
+  $('#resMax').textContent = ' / ' + max;
+  $('#resMsg').textContent = state.kohls
+    ? (pct >= .9 ? 'Coupon queen' : pct >= .7 ? 'Clearance rack champion' : pct >= .45 ? 'A pretty full cart' : 'Just browsing today')
+    : (pct >= .9 ? 'Certified superfan' : pct >= .7 ? 'Seriously impressive' : pct >= .45 ? 'Not bad at all' : 'Time for a listening party');
+  $('#resKohls').classList.toggle('hidden', !state.kohls);
+  $('#resCash').textContent = '$' + (state.correct * KOHLS_PER_SONG);
+  $('#resSub').textContent = state.score > prev && prev > 0 ? 'New personal best!' : 'You got ' + state.correct + ' of ' + state.rounds + ' songs.';
+  $('#resCorrect').textContent = state.correct;
+  $('#resStreak').textContent = state.bestStreak;
+  $('#resBest').textContent = getBest(id);
+  show('result');
+}
+
+/* ---------- Album review ---------- */
+const NET_MSG = "Couldn't reach the music catalog. This happens without internet, or inside a chat app's preview. Open the page in a regular browser, or try demo mode.";
+/* Built-in discographies (standard editions, official track order). Entries may be [title, alias] for stylized titles. */
+const BUILTIN = {"taylor":[{"id":"ts-01","name":"Taylor Swift","year":"2006","tracks":["Tim McGraw","Picture to Burn","Teardrops on My Guitar","A Place in This World","Cold as You","The Outside","Tied Together with a Smile","Stay Beautiful","Should've Said No","Mary's Song (Oh My My My)","Our Song"]},{"id":"ts-02","name":"Fearless","year":"2008","tracks":["Fearless","Fifteen","Love Story","Hey Stephen","White Horse","You Belong with Me","Breathe (featuring Colbie Caillat)","Tell Me Why","You're Not Sorry","The Way I Loved You","Forever & Always","The Best Day","Change"]},{"id":"ts-03","name":"Speak Now","year":"2010","tracks":["Mine","Sparks Fly","Back to December","Speak Now","Dear John","Mean","The Story of Us","Never Grow Up","Enchanted","Better than Revenge","Innocent","Haunted","Last Kiss","Long Live"]},{"id":"ts-04","name":"Red","year":"2012","tracks":["State of Grace","Red","Treacherous","I Knew You Were Trouble","All Too Well","22","I Almost Do","We Are Never Ever Getting Back Together","Stay Stay Stay","The Last Time (featuring Gary Lightbody of Snow Patrol)","Holy Ground","Sad Beautiful Tragic","The Lucky One","Everything Has Changed (featuring Ed Sheeran)","Starlight","Begin Again"]},{"id":"ts-05","name":"1989","year":"2014","tracks":["Welcome to New York","Blank Space","Style","Out of the Woods","All You Had to Do Was Stay","Shake It Off","I Wish You Would","Bad Blood","Wildest Dreams","How You Get the Girl","This Love","I Know Places","Clean"]},{"id":"ts-06","name":"Reputation","year":"2017","tracks":["…Ready for It?","End Game (featuring Ed Sheeran and Future)","I Did Something Bad","Don't Blame Me","Delicate","Look What You Made Me Do","So It Goes...","Gorgeous","Getaway Car","King of My Heart","Dancing with Our Hands Tied","Dress","This Is Why We Can't Have Nice Things","Call It What You Want","New Year's Day"]},{"id":"ts-07","name":"Lover","year":"2019","tracks":["I Forgot That You Existed","Cruel Summer","Lover","The Man","The Archer","I Think He Knows","Miss Americana & the Heartbreak Prince","Paper Rings","Cornelia Street","Death by a Thousand Cuts","London Boy","Soon You'll Get Better (featuring the Chicks)","False God","You Need to Calm Down","Afterglow","Me! (featuring Brendon Urie of Panic! at the Disco)","It's Nice to Have a Friend","Daylight"]},{"id":"ts-08","name":"Folklore","year":"2020","tracks":["The 1","Cardigan","The Last Great American Dynasty","Exile (featuring Bon Iver)","My Tears Ricochet","Mirrorball","Seven","August","This Is Me Trying","Illicit Affairs","Invisible String","Mad Woman","Epiphany","Betty","Peace","Hoax"]},{"id":"ts-09","name":"Evermore","year":"2020","tracks":["Willow","Champagne Problems","Gold Rush","'Tis the Damn Season","Tolerate It","No Body, No Crime (featuring Haim)","Happiness","Dorothea","Coney Island (featuring the National)","Ivy","Cowboy like Me","Long Story Short","Marjorie","Closure","Evermore (featuring Bon Iver)"]},{"id":"ts-10","name":"Fearless (Taylor's Version)","year":"2021","tracks":["Fearless","Fifteen","Love Story","Hey Stephen","White Horse","You Belong with Me","Breathe (featuring Colbie Caillat)","Tell Me Why","You're Not Sorry","The Way I Loved You","Forever & Always","The Best Day","Change","Jump Then Fall","Untouchable","Forever & Always (Piano Version)","Come In with the Rain","Superstar","The Other Side of the Door","Today Was a Fairytale","You All Over Me (featuring Maren Morris) (From the Vault)","Mr. Perfectly Fine (From the Vault)","We Were Happy (From the Vault)","That's When (featuring Keith Urban) (From the Vault)","Don't You (From the Vault)","Bye Bye Baby (From the Vault)"]},{"id":"ts-11","name":"Red (Taylor's Version)","year":"2021","tracks":["State of Grace","Red","Treacherous","I Knew You Were Trouble","All Too Well","22","I Almost Do","We Are Never Ever Getting Back Together","Stay Stay Stay","The Last Time (featuring Gary Lightbody of Snow Patrol)","Holy Ground","Sad Beautiful Tragic","The Lucky One","Everything Has Changed (featuring Ed Sheeran)","Starlight","Begin Again","The Moment I Knew","Come Back... Be Here","Girl at Home","State of Grace (Acoustic Version)","Ronan","Better Man (From the Vault)","Nothing New (featuring Phoebe Bridgers) (From the Vault)","Babe (From the Vault)","Message in a Bottle (From the Vault)","I Bet You Think About Me (featuring Chris Stapleton) (From the Vault)","Forever Winter (From the Vault)","Run (featuring Ed Sheeran) (From the Vault)","The Very First Night (From the Vault)","All Too Well (10 Minute Version) (From the Vault)"]},{"id":"ts-12","name":"Midnights","year":"2022","tracks":["Lavender Haze","Maroon","Anti-Hero","Snow on the Beach (featuring Lana Del Rey)","You're on Your Own, Kid","Midnight Rain","Question...?","Vigilante Shit","Bejeweled","Labyrinth","Karma","Sweet Nothing","Mastermind"]},{"id":"ts-13","name":"Speak Now (Taylor's Version)","year":"2023","tracks":["Mine","Sparks Fly","Back to December","Speak Now","Dear John","Mean","The Story of Us","Never Grow Up","Enchanted","Better than Revenge","Innocent","Haunted","Last Kiss","Long Live","Ours","Superman","Electric Touch (featuring Fall Out Boy) (From the Vault)","When Emma Falls in Love (From the Vault)","I Can See You (From the Vault)","Castles Crumbling (featuring Hayley Williams) (From the Vault)","Foolish One (From the Vault)","Timeless (From the Vault)"]},{"id":"ts-14","name":"1989 (Taylor's Version)","year":"2023","tracks":["Welcome to New York","Blank Space","Style","Out of the Woods","All You Had to Do Was Stay","Shake It Off","I Wish You Would","Bad Blood","Wildest Dreams","How You Get the Girl","This Love","I Know Places","Clean","Wonderland","You Are in Love","New Romantics","\"Slut!\" (From the Vault)","Say Don't Go (From the Vault)","Now That We Don't Talk (From the Vault)","Suburban Legends (From the Vault)","Is It Over Now? (From the Vault)"]},{"id":"ts-15","name":"The Tortured Poets Department","year":"2024","tracks":["Fortnight (featuring Post Malone)","The Tortured Poets Department","My Boy Only Breaks His Favorite Toys","Down Bad","So Long, London","But Daddy I Love Him","Fresh Out the Slammer","Florida!!! (featuring Florence and the Machine)","Guilty as Sin?","Who's Afraid of Little Old Me?","I Can Fix Him (No Really I Can)","loml","I Can Do It with a Broken Heart","The Smallest Man Who Ever Lived","The Alchemy","Clara Bow"]},{"id":"ts-16","name":"The Life of a Showgirl","year":"2025","tracks":["The Fate of Ophelia","Elizabeth Taylor","Opalite","Father Figure","Eldest Daughter","Ruin the Friendship","Actually Romantic",["Wi$h Li$t","Wish List"],"Wood","Cancelled!","Honey","The Life of a Showgirl (featuring Sabrina Carpenter)"]}],"nkotb":[{"id":"nk-1","name":"New Kids on the Block","year":"1986","tracks":["Stop It Girl","Didn't I (Blow Your Mind)","Popsicle","Angel","Be My Girl","New Kids on the Block","Are You Down?","I Wanna Be Loved by You","Don't Give Up on Me","Treat Me Right"]},{"id":"nk-2","name":"Hangin' Tough","year":"1988","tracks":["You Got It (The Right Stuff)","Please Don't Go Girl","I'll Be Loving You (Forever)","Cover Girl","I Need You","Hangin' Tough","I Remember When","What'cha Gonna Do (About It)","My Favorite Girl","Hold On"]},{"id":"nk-3","name":"Merry, Merry Christmas","year":"1989","tracks":["This One's for the Children","Last Night I Saw Santa Claus","I'll Be Missin You Come Christmas (A Letter to Santa)","I Still Believe in Santa Claus","Merry, Merry Christmas","The Christmas Song","Funky, Funky Xmas","White Christmas","The Little Drummer Boy","This One's for the Children (reprise)"]},{"id":"nk-4","name":"Step by Step","year":"1990","tracks":["Step by Step","Tonight","Baby, I Believe in You","Call It What You Want","Let's Try It Again","Happy Birthday","Games","Time Is on Our Side","Where Do I Go from Here?","Stay with Me Baby","Funny Feeling","Never Gonna Fall in Love Again"]},{"id":"nk-5","name":"Face the Music","year":"1994","tracks":["Intro: Face the Music","You Got the Flavor","Dirty Dawg","Girls","If You Go Away","Keep on Smilin'","Never Let You Go","Keepin' My Fingers Crossed","Mrs. Right","Since You Walked into My Life","Let's Play House","I Can't Believe It's Over","I'll Still Be Loving You","I'll Be Waitin'"]},{"id":"nk-6","name":"The Block","year":"2008","tracks":["Click Click Click",["Single (with Ne-Yo)","Single"],"Big Girl Now (featuring Lady Gaga)","Summertime","2 in the Morning","Grown Man (featuring The Pussycat Dolls and Teddy Riley)","Dirty Dancing","Sexify My Love","Twisted","Full Service (featuring New Edition)","Lights, Camera, Action","Put It on My Tab (featuring Akon)","Stare at You"]},{"id":"nk-7","name":"10","year":"2013","tracks":["We Own Tonight","Remix (I Like The)","Take My Breath Away","Wasted on You","Fighting Gravity","Miss You More","The Whisper","Jealous (Blue)","Crash","Back to Life","Now or Never","Survive You","Let's Go Out with a Bang"]},{"id":"nk-8","name":"Still Kids","year":"2024","tracks":["Magic","Summer Love","Long Time Coming","Kids","A Love Like This","Dance with You","Come Back","In the Night","Runaway","Pop","Get Down (featuring DJ Jazzy Jeff)","Old School Love (featuring Taylor Dayne)","Better Days","Stay"]}],"onedir":[{"id":"od-1","name":"Up All Night","year":"2011","tracks":["What Makes You Beautiful","Gotta Be You","One Thing","More than This","Up All Night","I Wish","Tell Me a Lie","Taken","I Want","Everything About You","Same Mistakes","Save You Tonight","Stole My Heart"]},{"id":"od-2","name":"Take Me Home","year":"2012","tracks":["Live While We're Young","Kiss You","Little Things","C'mon, C'mon","Last First Kiss","Heart Attack","Rock Me","Change My Mind","I Would","Over Again","Back for You","They Don't Know About Us","Summer Love"]},{"id":"od-3","name":"Midnight Memories","year":"2013","tracks":["Best Song Ever","Story of My Life","Diana","Midnight Memories","You & I","Don't Forget Where You Belong","Strong","Happily","Right Now","Little Black Dress","Through the Dark","Something Great","Little White Lies","Better Than Words"]},{"id":"od-4","name":"Four","year":"2014","tracks":["Steal My Girl","Ready to Run","Where Do Broken Hearts Go","18","Girl Almighty","Fool's Gold","Night Changes","No Control","Fireproof","Spaces","Stockholm Syndrome","Clouds"]},{"id":"od-5","name":"Made in the A.M.","year":"2015","tracks":["Hey Angel","Drag Me Down","Perfect","Infinity","End of the Day","If I Could Fly","Long Way Down","Never Enough","Olivia","What a Feeling","Love You Goodbye","I Want to Write You a Song","History"]}]};
+const DEMO_ALBUMS = [
+  {id:'demo1', name:'Demo Album One', tracks:['Blue Lantern','Quiet Orbit','Maple Static','Glass Harbor','Velvet Rain','Copper Skyline','Tin Moon']},
+  {id:'demo2', name:'Demo Album Two', tracks:['Wild Signal','Salt Meridian','Paper Comet','Hollow Carnival','Golden Static','Night Ferry','Linen Skies','Blue Lantern (Reprise)']}
+];
+let albumMode = 'pick';
+const albumCache = {}, trackCache = {};
+const al = {deck:null, albums:[], album:null, tracks:[], order:[], slots:[], inputs:[], checked:false, results:[], right:0};
+const keyOf = t => norm(cleanTitle(t || '')) || (t || '').toLowerCase().trim();
+
+function keyVariants(str){
+  const outs = [];
+  const add = x => { const k = keyOf(x); if (k && !outs.includes(k)) outs.push(k); };
+  [str, str.replace(/^\s*(the|an|a)\s+/i, '')].forEach(x => { add(x); if (x.includes('&')) add(x.replace(/&/g, ' and ')); });
+  return outs;
+}
+function trackKeys(t){
+  const arr = Array.isArray(t) ? t : [t], title = arr[0], keys = [];
+  const addAll = x => keyVariants(x).forEach(k => { if (!keys.includes(k)) keys.push(k); });
+  arr.forEach(addAll);
+  addAll(title.replace(/\s*\([^)]*\)/g, ''));
+  addAll(title.replace(/^intro:\s*/i, ''));
+  return keys;
+}
+function typedKeys(raw){ return keyVariants((raw || '').replace(/\b(feat\.?|featuring|ft\.?)\b.*$/i, '')); }
+function lev(a, b){
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({length:n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++){
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function fuzzyEq(a, b){
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const tol = b.length >= 10 ? 3 : b.length >= 6 ? 2 : b.length >= 4 ? 1 : 0;
+  return lev(a, b) <= tol;
+}
+
+function showLoading(text){
+  $('#loadSpin').classList.remove('hidden');
+  $('#loadText').classList.remove('hidden');
+  $('#loadErr').classList.add('hidden');
+  $('#loadBack').classList.add('hidden');
+  $('#loadDemo').classList.add('hidden');
+  $('#loadText').textContent = text;
+  show('loading');
+}
+function loadFail(msg){
+  $('#loadSpin').classList.add('hidden');
+  $('#loadText').classList.add('hidden');
+  $('#loadErr').textContent = msg;
+  $('#loadErr').classList.remove('hidden');
+  $('#loadDemo').classList.remove('hidden');
+  $('#loadBack').classList.remove('hidden');
+}
+function getAlbumBest(id){ try { return localStorage.getItem('nts-albumbest-' + id) || ''; } catch(e){ return ''; } }
+function setAlbumBest(id, right, total){
+  try {
+    const cur = parseInt((getAlbumBest(id) || '0').split('/')[0], 10) || 0;
+    if (right > cur) localStorage.setItem('nts-albumbest-' + id, right + '/' + total);
+  } catch(e){}
+}
+
+function renderAlbumArtists(){
+  audio.pause(); clip = false;
+  setTheme(THEMES.home);
+  const grid = $('#albumDecks'); grid.innerHTML = '';
+  DECKS.forEach(d => grid.appendChild(deckCard(d, '', () => openAlbums(d))));
+  show('albumArtists');
+}
+
+async function loadAlbums(deck){
+  if (albumCache[deck.id]) return albumCache[deck.id];
+  if (deck.id === 'demo'){
+    return (albumCache.demo = DEMO_ALBUMS.map(a => ({id:a.id, name:a.name, year:'', art:'', trackCount:a.tracks.length, tracks:a.tracks, date:''})));
+  }
+  if (BUILTIN[deck.id]){
+    return (albumCache[deck.id] = BUILTIN[deck.id].map(a => ({id:a.id, name:a.name, year:a.year, art:'', trackCount:a.tracks.length, tracks:a.tracks, date:a.year})));
+  }
+  const want = norm(deck.artist);
+  const base = 'https://itunes.apple.com/search?media=music&entity=album&limit=200&country=' + CONFIG.country +
+               '&term=' + encodeURIComponent(deck.artist);
+  const settled = await Promise.allSettled([getJSON(base + '&attribute=artistTerm'), getJSON(base)]);
+  if (settled.every(x => x.status === 'rejected')) throw new Error('network');
+  const raw = settled.flatMap(x => x.status === 'fulfilled' ? (x.value.results || []) : []);
+  const seen = new Set(), out = [];
+  for (const r of raw){
+    if (r.collectionType !== 'Album' || !r.collectionId || !r.collectionName) continue;
+    const a = norm(r.artistName);
+    if (!(a.startsWith(want) || a.endsWith(want))) continue;
+    if ((r.trackCount || 0) < 6) continue;
+    if (BAD.test(r.collectionName + ' ' + r.artistName) || /\s-\s(single|ep)$/i.test(r.collectionName)) continue;
+    const key = norm(r.collectionName);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      id:String(r.collectionId), name:r.collectionName, year:(r.releaseDate || '').slice(0, 4),
+      art:(r.artworkUrl100 || '').replace('100x100', '200x200'), trackCount:r.trackCount, date:r.releaseDate || ''
+    });
+  }
+  out.sort((x, y) => x.date.localeCompare(y.date));
+  if (out.length) albumCache[deck.id] = out;
+  return out;
+}
+
+async function loadTracks(a){
+  if (trackCache[a.id]) return trackCache[a.id];
+  let titles;
+  if (a.tracks) titles = a.tracks;
+  else {
+    const d = await getJSON('https://itunes.apple.com/lookup?id=' + encodeURIComponent(a.id) + '&entity=song&limit=200&country=' + CONFIG.country);
+    titles = (d.results || [])
+      .filter(r => r.wrapperType === 'track' && r.kind === 'song' && r.trackName)
+      .sort((x, y) => ((x.discNumber || 1) - (y.discNumber || 1)) || ((x.trackNumber || 0) - (y.trackNumber || 0)))
+      .map(r => r.trackName);
+  }
+  const tracks = titles.map((t, i) => {
+    const keys = trackKeys(t);
+    return {id:i, title:Array.isArray(t) ? t[0] : t, key:keys[0], keys};
+  });
+  if (tracks.length) trackCache[a.id] = tracks;
+  return tracks;
+}
+
+async function openAlbums(deck){
+  onDemo = () => openAlbums(DEMO); onBack = renderAlbumArtists;
+  al.deck = deck;
+  setTheme(deck.theme);
+  showLoading('Finding ' + deck.name + ' albums...');
+  try {
+    const albums = await loadAlbums(deck);
+    if (!albums.length) throw new Error('few');
+    renderAlbumList(albums);
+  } catch(e){
+    loadFail(e.message === 'few' ? "Couldn't find albums for that artist. Try another one." : NET_MSG);
+  }
+}
+
+function syncSeg(){
+  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === albumMode));
+  $('#modeNote').textContent = albumMode === 'pick'
+    ? 'You get every title, shuffled. Tap them in track order.'
+    : 'Type every title from memory, in order. Capitals, punctuation, apostrophes and a few typos are forgiven.';
+}
+function renderAlbumList(albums){
+  al.albums = albums;
+  $('#alTitle').textContent = al.deck.name;
+  syncSeg();
+  const box = $('#albums'); box.innerHTML = '';
+  albums.forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'alb';
+    if (a.art){
+      const img = document.createElement('img');
+      img.alt = ''; img.onerror = () => img.remove(); img.src = a.art;
+      b.appendChild(img);
+    }
+    const info = document.createElement('div');
+    info.innerHTML = '<div class="nm"></div><div class="mt"></div>';
+    info.querySelector('.nm').textContent = a.name;
+    info.querySelector('.mt').textContent = [a.trackCount + ' tracks', a.year].filter(Boolean).join(' · ');
+    b.appendChild(info);
+    const best = getAlbumBest(a.id);
+    if (best){
+      const sp = document.createElement('span');
+      sp.className = 'bs'; sp.textContent = 'Best ' + best;
+      b.appendChild(sp);
+    }
+    b.addEventListener('click', () => startAlbum(a));
+    box.appendChild(b);
+  });
+  show('albumList');
+}
+
+async function startAlbum(a){
+  onDemo = () => openAlbums(DEMO); onBack = () => show('albumList');
+  al.album = a;
+  showLoading('Loading the track list...');
+  try {
+    const tracks = await loadTracks(a);
+    if (tracks.length < 3) throw new Error('few');
+    al.tracks = tracks;
+    beginAlbum();
+  } catch(e){
+    loadFail(e.message === 'few' ? "Couldn't load the track list for that album." : NET_MSG);
+  }
+}
+
+function beginAlbum(){
+  const n = al.tracks.length;
+  al.order = shuffle(al.tracks.map(t => t.id));
+  al.slots = Array(n).fill(null);
+  al.inputs = Array(n).fill('');
+  al.checked = false; al.results = []; al.right = 0;
+  $('#abName').textContent = al.deck.name;
+  $('#abAlbum').textContent = al.album.name;
+  $('#abMeta').textContent = n + ' tracks · ' + (albumMode === 'pick' ? 'pick from a list' : 'from memory');
+  const art = $('#abArt');
+  art.style.display = al.album.art ? '' : 'none';
+  art.onerror = () => { art.style.display = 'none'; };
+  art.src = al.album.art || '';
+  $('#abResult').classList.add('hidden');
+  $('#abCtl').classList.remove('hidden');
+  show('albumGame');
+  renderAlbum();
+}
+
+function slotRow(i, text, clickable){
+  const row = document.createElement(clickable ? 'button' : 'div');
+  row.className = 'slot';
+  row.innerHTML = '<span class="no"></span><span class="ti"></span>';
+  row.querySelector('.no').textContent = i + 1;
+  row.querySelector('.ti').textContent = text;
+  return row;
+}
+function markRow(row, i, shown){
+  const ok = al.results[i];
+  row.classList.add(ok ? 'ok' : 'bad');
+  const ti = row.querySelector('.ti');
+  ti.textContent = ok ? al.tracks[i].title : (shown || '(blank)');
+  if (!ok){
+    const fix = document.createElement('span');
+    fix.className = 'fix'; fix.textContent = 'Should be: ' + al.tracks[i].title;
+    ti.appendChild(fix);
+  }
+}
+
+function renderAlbum(){
+  const n = al.tracks.length;
+  const box = $('#abSlots'); box.innerHTML = '';
+  if (albumMode === 'pick'){
+    const nextI = al.slots.indexOf(null);
+    for (let i = 0; i < n; i++){
+      const id = al.slots[i];
+      if (al.checked){
+        const row = slotRow(i, id == null ? '' : al.tracks[id].title, false);
+        markRow(row, i, id == null ? '' : al.tracks[id].title);
+        box.appendChild(row);
+      } else if (id == null){
+        const isNext = i === nextI;
+        const row = slotRow(i, isNext ? 'Tap the next song below' : '', false);
+        row.classList.add('empty'); if (isNext) row.classList.add('next');
+        box.appendChild(row);
+      } else {
+        const row = slotRow(i, al.tracks[id].title, true);
+        row.addEventListener('click', () => { al.slots[i] = null; renderAlbum(); });
+        box.appendChild(row);
+      }
+    }
+    const bank = $('#abBank'); bank.innerHTML = '';
+    al.order.filter(id => !al.slots.includes(id)).forEach(id => {
+      const c = document.createElement('button');
+      c.className = 'song'; c.textContent = al.tracks[id].title;
+      c.addEventListener('click', () => {
+        const k = al.slots.indexOf(null);
+        if (k < 0 || al.checked) return;
+        al.slots[k] = id; renderAlbum();
+      });
+      bank.appendChild(c);
+    });
+    $('#abBankWrap').classList.toggle('hidden', al.checked);
+    const placed = al.slots.filter(x => x != null).length;
+    $('#abProg').textContent = al.checked ? '' : placed + '/' + n;
+    $('#abCheck').disabled = al.checked || placed < n;
+    $('#abClear').disabled = al.checked || placed === 0;
+  } else {
+    $('#abBankWrap').classList.add('hidden');
+    for (let i = 0; i < n; i++){
+      if (al.checked){
+        const row = slotRow(i, al.inputs[i], false);
+        markRow(row, i, (al.inputs[i] || '').trim());
+        box.appendChild(row);
+      } else {
+        const row = slotRow(i, '', false);
+        const inp = document.createElement('input');
+        inp.type = 'text'; inp.placeholder = 'Track ' + (i + 1); inp.value = al.inputs[i];
+        inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'off');
+        inp.setAttribute('autocorrect', 'off'); inp.setAttribute('spellcheck', 'false');
+        inp.addEventListener('input', () => { al.inputs[i] = inp.value; typeProgress(); });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter'){ e.preventDefault(); const nx = box.querySelectorAll('input')[i + 1]; if (nx) nx.focus(); else inp.blur(); }
+        });
+        row.querySelector('.ti').appendChild(inp);
+        box.appendChild(row);
+      }
+    }
+    typeProgress();
+    $('#abCheck').disabled = al.checked;
+    $('#abClear').disabled = al.checked;
+  }
+}
+function typeProgress(){
+  if (al.checked || albumMode !== 'type'){ return; }
+  $('#abProg').textContent = al.inputs.filter(v => v.trim()).length + '/' + al.tracks.length;
+}
+
+function checkAlbum(){
+  if (al.checked) return;
+  al.forgiven = 0;
+  al.results = al.tracks.map((t, i) => {
+    if (albumMode === 'pick'){ const id = al.slots[i]; return id != null && id === t.id; }
+    const vs = typedKeys(al.inputs[i]);
+    if (vs.some(v => t.keys.includes(v))) return true;
+    if (vs.some(v => t.keys.some(k => fuzzyEq(v, k)))){ al.forgiven++; return true; }
+    return false;
+  });
+  al.right = al.results.filter(Boolean).length;
+  al.checked = true;
+  const n = al.tracks.length, r = al.right, pct = r / n;
+  const prev = getAlbumBest(al.album.id);
+  const prevN = parseInt((prev || '0').split('/')[0], 10) || 0;
+  $('#abVerdict').textContent = r === n ? 'Perfect album!' : pct >= 0.8 ? 'So close!' : pct >= 0.5 ? 'Nice work' : 'Time for a relisten';
+  $('#abVerdict').className = 'verdict' + (r === n ? ' ok' : '');
+  $('#abScore').textContent = r + ' of ' + n + ' tracks in the right spot' + (albumMode === 'type' && al.forgiven ? ' (' + al.forgiven + ' typo' + (al.forgiven > 1 ? 's' : '') + ' forgiven)' : '');
+  $('#abBestNote').textContent = r > prevN && prevN > 0 ? 'New personal best!' : (r > prevN ? '' : (prev ? 'Best so far: ' + prev : ''));
+  setAlbumBest(al.album.id, r, n);
+  $('#abCtl').classList.add('hidden');
+  $('#abResult').classList.remove('hidden');
+  $('#abProg').textContent = '';
+  renderAlbum();
+  setTimeout(() => $('#abResult').scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+}
+
+const TAROT = [
+{rn:"0", name:"The Fool", sub:"", glyph:"🌱", kw:"fresh starts · trust · a happy leap",
+ s:"A new chapter is asking for your trust. You do not need the whole map, only the willingness to take the first step with an open heart.",
+ f:"You are about to do something slightly unwise but very charming. Pack snacks, skip the spreadsheet, and let the little dog on the card handle the safety briefing.",
+ t:"A Fearless moment. Take the leap before you feel ready, then write the bridge about it afterwards.",
+ m:"Today you merge onto the highway with total faith and no signal. Massachusetts drivers will honk, and it will somehow work out anyway.",
+ r:"Light a small candle, name one thing you are starting, and say it out loud once, like a friendly spell. Never leave a flame unattended, and blow it out when you finish.",
+ x:"Think Step by Step. Nobody leaps a whole album in one go: take track one, and the rest will follow."},
+{rn:"I", name:"The Magician", sub:"", glyph:"✨", kw:"skill · focus · making it happen",
+ s:"You already hold every tool you need. Focus your attention on one intention, and the pieces begin to line up.",
+ f:"You have exactly the supplies you need for this project and zero excuses. Yes, including whatever is in the drawer of mystery.",
+ t:"Mastermind season. Every happy coincidence lately was gently planned by you, and it shows in the best way.",
+ m:"Take a stroll through Salem in October, where the shops glow and everyone is delighted to be there. That is the friendly side of magic, and it is yours.",
+ r:"Set one small light (a flameless candle is great), one stone, and a slip of paper with a single goal on a windowsill. Arrange them with care.",
+ x:"You Got It (The Right Stuff), and you know it. Walk in like the first beat of a New Kids chorus."},
+{rn:"II", name:"The High Priestess", sub:"", glyph:"🌙", kw:"intuition · quiet knowing · patience",
+ s:"The answer is already inside you, and it speaks softly. Give yourself some quiet and trust the first feeling that arrives.",
+ f:"Your intuition has been trying to reach you for days. It left three voicemails and a very dramatic eyebrow raise.",
+ t:"A Folklore kind of evening: lamplight, a warm mug, and a quiet voice inside finally getting to finish its sentences.",
+ m:"A foggy morning on a Massachusetts pond, nothing but ripples. Some answers only appear when you stop skipping stones.",
+ r:"Take five slow breaths by moonlight, or lamplight if the clouds are in the way. Ask one question, then wait without answering it yourself.",
+ x:"Come as You Are, no performance needed. Sit with the quiet verse before you decide anything."},
+{rn:"III", name:"The Empress", sub:"", glyph:"🌹", kw:"nurture · abundance · comfort",
+ s:"Care flows both ways right now. Nourish the people and projects that feed you back, and remember to include yourself.",
+ f:"You are officially cleared for a second dessert. The Empress insists, and she has a very large garden of baked goods.",
+ t:"Lover energy: soft light, cozy sweaters, and a home that feels like a hug. Tenderness is the whole plan today.",
+ m:"Fall in New England: cider donuts at the farm stand, leaves going gold and red, and a warm sweater. Abundance, but make it cozy.",
+ r:"Put a pinch of rosemary or lavender in a bowl of warm water and let the scent drift around your home. Rest is part of the magic.",
+ x:"Treat yourself the way a sold-out Hangin' Tough crowd treated the band: with total devotion and a little confetti."},
+{rn:"IV", name:"The Emperor", sub:"", glyph:"👑", kw:"structure · steadiness · taking charge",
+ s:"Calm structure serves you well at the moment. Make a simple plan, set a firm and kind boundary, and follow through.",
+ f:"You are in charge of exactly one thing today: the thermostat. Rule it fairly and with great drama.",
+ t:"Be the boss of your own Reputation. Set the rules, keep it classy, and let the results do the talking.",
+ m:"Think of a Massachusetts rotary: whoever enters with calm confidence gets through. Hesitation is how people end up circling twice.",
+ r:"Tidy one small corner today, like a desk or a shelf. A calm, ordered spot gives your mind somewhere steady to stand.",
+ x:"Run the day like a tour manager: soundcheck at noon, snacks backstage, and everybody on time for the opener."},
+{rn:"V", name:"The Hierophant", sub:"", glyph:"🗝️", kw:"tradition · learning · shared rituals",
+ s:"Wisdom is waiting in the old ways and in a trusted teacher. Lean on what has worked, and pass something good along.",
+ f:"Someone is about to tell you how things have always been done. This time, annoyingly, they are right about the casserole.",
+ t:"A Long Live moment with the people who were there from the start. Keep the tradition, update the playlist.",
+ m:"A family tradition with strong opinions about the stuffing and one relative explaining the best way to take the Pike. Honor it anyway.",
+ r:"Pick one small recurring ritual, like a Sunday tea or a monthly moon night, and make it yours.",
+ x:"Some songs are tradition. Play the album start to finish, in order, no skipping, like a proper listening ceremony."},
+{rn:"VI", name:"The Lovers", sub:"", glyph:"💞", kw:"love · alignment · a meaningful choice",
+ s:"A choice that matches your heart is close. Pick what aligns with your values, and let love be honest rather than loud.",
+ f:"You and your favorite person will finish each other's sentences and then argue about who gets the last bite.",
+ t:"A You Belong with Me, Paper Rings kind of card. Choose the person who makes ordinary days feel like a good song.",
+ m:"Love is scraping the snow off someone else's car before your own. Wicked romantic, honestly.",
+ r:"Write three things you love about your person on little slips of paper and tuck them where they will be found later.",
+ x:"Night Changes and Story of My Life territory. Slow dance in the kitchen with no audience required."},
+{rn:"VII", name:"The Chariot", sub:"", glyph:"🐎", kw:"momentum · determination · forward motion",
+ s:"You have the drive to move forward now. Keep your focus steady, hold both reins, and you will arrive where you are headed.",
+ f:"Today's quest: the grocery store, the post office, and the pharmacy, in under an hour. You were born for this.",
+ t:"Getaway Car energy, with the speed limit respected. Go after your goals with the windows down and the volume up.",
+ m:"The Mass Pike at rush hour, or the Sagamore Bridge on a summer Friday. Patience, a good playlist, and you will arrive victorious.",
+ r:"Carry a small stone in your pocket today as a travel companion for your goal. Hold it whenever you need to refocus.",
+ x:"Live While We're Young, and drive like it: windows down, volume up, the whole album, and still the speed limit."},
+{rn:"VIII", name:"Strength", sub:"", glyph:"🦁", kw:"gentle courage · patience · heart",
+ s:"Real strength is soft and steady. Meet today's challenge with patience and kindness, toward others and toward yourself.",
+ f:"You have the strength of a lion and the patience of someone who just untangled all the holiday lights. Nothing can stop you.",
+ t:"A Speak Now moment: say the kind, honest thing out loud. Courage can be soft and still be enormous.",
+ m:"You shoveled your whole driveway, then the neighbor's too. Gentle, relentless New England grit.",
+ r:"Place a hand over your heart and take three slow breaths. Tell yourself, quietly, that you can do hard things gently.",
+ x:"Hold On, like the closing track on a certain 1988 album: steady heart, soft voice, big chorus."},
+{rn:"IX", name:"The Hermit", sub:"", glyph:"🏮", kw:"solitude · reflection · inner light",
+ s:"Step back for a little while. Quiet time with your own thoughts will show you the next step more clearly than any crowd.",
+ f:"Cancel nothing, but also take a nap. The Hermit approves of blankets, one candle, and ignoring the group chat for an hour.",
+ t:"An Evermore kind of night: blanket, lamplight, and a slow, happy think. Hermit mode is a feature, not a bug.",
+ m:"A quiet walk around Walden Pond with leaves under your boots. Let the woods do the talking.",
+ r:"Spend ten minutes with one soft light and a notebook. Write what you are carrying, then write one thing you can set down.",
+ x:"All Apologies to your calendar, you are staying in. Headphones on, one favorite album, and the world on mute."},
+{rn:"X", name:"Wheel of Fortune", sub:"", glyph:"🎡", kw:"luck · cycles · good timing",
+ s:"Things are turning. What looked stuck is about to move, so stay open and ready for good timing.",
+ f:"The Wheel says your luck is oddly specific today: you will find a twenty in a coat pocket, and nothing else. Spend it on a treat.",
+ t:"Every era ends so another can begin. The Wheel says your next one is on its way, glitter and all.",
+ m:"A parking spot opens up right in front of the door in Boston. That, my friend, is the Wheel turning in your favor.",
+ r:"Turn a ring on your finger, or flip a coin, and set an intention for the turn. Then enjoy the ride.",
+ x:"The Wheel is a great album sequence: a slow song, then a banger, then the one you did not know you needed."},
+{rn:"XI", name:"Justice", sub:"", glyph:"⚖️", kw:"fairness · truth · balance",
+ s:"Honesty and balance are your guides. Weigh things fairly, tell the truth kindly, and the outcome will settle where it should.",
+ f:"A tiny courtroom is in session over who left the cabinet doors open. The verdict will surprise absolutely no one.",
+ t:"The song Karma has a good record. Be fair and be kind, and the universe will balance the books for you.",
+ m:"Fair is fair: anyone who saves a parking spot with a lawn chair after a snowstorm gets a gentle talking-to from the universe.",
+ r:"Draw a tiny set of scales and ask what feels balanced right now. Adjust one small thing, and notice how it feels.",
+ x:"Judge fairly, like a good tracklist: every song gets its turn, and the order matters."},
+{rn:"XII", name:"The Hanged Man", sub:"", glyph:"🙃", kw:"pause · new perspective · surrender",
+ s:"Pause on purpose. Seeing the situation from a new angle will do more than pushing harder.",
+ f:"You have stared at the same problem for an hour. Try standing on your head, or at least take a snack break.",
+ t:"An Out of the Woods kind of pause: hold still, breathe, and let the view change before you make a move.",
+ m:"You are stuck behind a snowplow, and that is fine. The road opens when it opens, so sip something hot and enjoy the view.",
+ r:"Lie on the floor with your feet up the wall for five minutes. New view, new thoughts, plus a free stretch.",
+ x:"Pause button, front and center. Flip the cassette over and hear Side B before you decide how the album ends."},
+{rn:"XIII", name:"Death", sub:"Endings and fresh starts", glyph:"🦋", kw:"endings · transformation · making room",
+ s:"This card is about change, not loss. Something has run its course, and letting it go makes room for what comes next.",
+ f:"Do not panic: this just means your old laptop and that one questionable haircut have ended their eras. Cheers to what is next.",
+ t:"A Clean kind of ending. The storm has passed, the air is light, and a brand-new era is warming up.",
+ m:"New England seasons never ask permission. Out go the leaves, in comes the snow, and then, miraculously, the daffodils. Change is on the regular schedule.",
+ r:"Write what you are ready to release on a scrap of paper and tear it up. Then make a pot of tea to welcome what comes next.",
+ x:"A closing track that sets up the next album. Let the last chorus ring, then flip the record."},
+{rn:"XIV", name:"Temperance", sub:"", glyph:"🏺", kw:"balance · moderation · harmony",
+ s:"Blend your energies gently. A little of this and a little of that creates a calm, steady rhythm.",
+ f:"Everything in moderation, including moderation. You may have both the cookie and the salad, in that order, for balance.",
+ t:"The Archer in you aims steady, not too fast and not too slow. Blend the gentle and the bold.",
+ m:"An iced coffee in a snowstorm is a perfectly balanced choice, and you know it. Hold your contradictions with confidence.",
+ r:"Make a cup of tea with one soothing herb and one bright one, like chamomile and mint, and sip slowly.",
+ x:"Mix the tape right: one slow song, one banger, one singalong. The whole thing stays interesting when it is balanced."},
+{rn:"XV", name:"The Devil", sub:"Habits and temptations", glyph:"🍪", kw:"temptation · habits · breaking free",
+ s:"A habit or worry feels bigger than it is. Name it kindly, and notice that the chains are looser than they look.",
+ f:"Tempted to rewatch your comfort show for the ninth time? The Devil says go ahead, just set a bedtime.",
+ t:"Blank Space is a good attitude here: wink at your own habits, laugh, then pick a better one.",
+ m:"The drive-thru is calling your name for the third time today. You know exactly what you are doing. Enjoy, and maybe skip the fourth.",
+ r:"Choose one tiny habit to ease up on, and put a friendly sticky note where you usually reach for it.",
+ x:"Notice which song you keep hitting repeat on. It is a good one, but maybe try the next track tonight."},
+{rn:"XVI", name:"The Tower", sub:"A surprise shake-up", glyph:"⚡", kw:"sudden change · surprise · clearing the way",
+ s:"A sudden shift clears away what was not working. It may feel loud, but it opens the way for something sturdier.",
+ f:"Plot twist! The thing you thought was set in stone turns out to be set in Jell-O. Good news: Jell-O is delicious.",
+ t:"A Midnights style revelation, a 3 a.m. thought that rearranges everything in a surprisingly helpful way.",
+ m:"Nor'easter warning. Things will be rearranged, the power might flicker, and by noon the whole street will be out shoveling together.",
+ r:"When things feel shaken, ground yourself: bare feet on the floor, five slow breaths, and a glass of water. Then pick one small step.",
+ x:"A Smells Like Teen Spirit moment: the volume jumps out of nowhere and suddenly everybody is paying attention."},
+{rn:"XVII", name:"The Star", sub:"", glyph:"⭐", kw:"hope · healing · renewal",
+ s:"Hope is returning. Rest, refill, and trust the gentle light, because you are being restored.",
+ f:"You have been granted one wish and one snack. Please use both responsibly, or at least in the right order.",
+ t:"Starlight and Wildest Dreams: the kind of hope that glows on its own. Make a wish on something small.",
+ m:"A cold, clear night on Cape Cod or in the Berkshires with more stars than you can count. Go outside and look up.",
+ r:"Step outside tonight, look up, and make one quiet wish. Thank the stars, even if they are hiding behind clouds.",
+ x:"What Makes You Beautiful, star edition: you are already glowing, and you are the last to notice."},
+{rn:"XVIII", name:"The Moon", sub:"", glyph:"🌜", kw:"dreams · intuition · soft mystery",
+ s:"Things are not fully clear yet, and that is okay. Follow your intuition gently and wait for morning light before deciding.",
+ f:"Naturally, everything makes less sense after 11 p.m. under the Moon card. Please do not text anyone or buy anything strange.",
+ t:"A Lavender Haze evening: dreamy, soft, and a little mysterious. Keep a pen by the bed for midnight ideas.",
+ m:"Moonlight over Boston Harbor or Revere Beach: the quiet kind of beautiful that makes you forget the traffic.",
+ r:"Leave a jar of water on a windowsill overnight and use it to water a plant in the morning. Easy moon water, no fuss.",
+ x:"About a Girl, the slow dream playlist: soft guitar, lamplight, and a hum you will not remember by morning."},
+{rn:"XIX", name:"The Sun", sub:"", glyph:"☀️", kw:"joy · warmth · simple happiness",
+ s:"Warmth and clarity are with you. Enjoy what is good, share it, and let yourself feel the brightness.",
+ f:"Everything is going unreasonably well. Please do not question it. Enjoy, and maybe do a tiny happy dance.",
+ t:"Cruel Summer with all the cruelty removed: golden hour, windows down, and a chorus you sing at full volume.",
+ m:"The first warm day after a long winter, when the whole town is outside in shorts at fifty-two degrees. Join them.",
+ r:"Spend ten minutes in sunshine, or by a bright window, with a warm drink. Say thank you for one good thing.",
+ x:"A Best Song Ever kind of day: sunny, easy, and the radio plays all your favorites in a row."},
+{rn:"XX", name:"Judgement", sub:"", glyph:"🎺", kw:"calling · renewal · forgiveness",
+ s:"A call is being heard. Forgive what needs forgiving, including yourself, and step into the next season with clarity.",
+ f:"You hear a calling, and it is the fridge. Answer it, because Judgement says the leftovers have waited long enough.",
+ t:"Begin Again is the whole message. Forgive the old chapter, open the door, and step into the next one.",
+ m:"Marathon Monday: crowds, cheering, and the feeling that every single person nearby is rooting for you.",
+ r:"Light a candle or a small lamp for one thing you have forgiven, and one thing you are now calling in.",
+ x:"A big encore moment. The lights come up, the crowd answers, and you remember why you started the show."},
+{rn:"XXI", name:"The World", sub:"", glyph:"🌍", kw:"completion · celebration · wholeness",
+ s:"A cycle is completing. Take a moment to honor how far you have come before you start something new.",
+ f:"You finished the whole thing! Time for a victory lap around the living room and a snack with candles on it.",
+ t:"Eras Tour feeling: a long, glittering, wonderful chapter, and you are on closing night with confetti falling.",
+ m:"A summer afternoon at Faneuil Hall or on the Boston Common, when the whole city feels like a party made just for you.",
+ r:"Spin once in a circle with your arms wide and say thank you out loud for the cycle you just finished.",
+ x:"Cue the closing track of a favorite album: warm, grateful, and a little bit of a tearjerker. Take a bow."}
+];
+
+const TONES = {
+  s:{label:'Serious',       emoji:'\u{1F319}', tag:'The real talk',   color:'#c9b6ff'},
+  f:{label:'Funny',         emoji:'\u{1F3AD}', tag:'Cosmic comedy',   color:'#ffd36e'},
+  t:{label:'Taylor',        emoji:'\u{1F3B6}', tag:'Swiftie oracle',  color:'#ffa8e6'},
+  m:{label:'Massachusetts', emoji:'\u{1F99E}', tag:'Wicked local',    color:'#8fd8ff'},
+  r:{label:'Ritual',        emoji:'\u{1F56F}\uFE0F', tag:'A little ritual', color:'#ffb98a'},
+  x:{label:'Mixtape',       emoji:'\u{1F4FC}', tag:'Mixtape',         color:'#9bb8ff'}
+};
+const TONE_KEYS = Object.keys(TONES);
+const SPOTS = ['Mind', 'Heart', 'Spirit'];
+const BLESS = ['Blessed be.', 'Go gently, and bring a sweater.', 'May your week be soft and a little bit lucky.', 'The cards have spoken. Now go have a snack.', 'Sparkle on.', 'Moon and stars are on your side.'];
+let tarotTone = 'any', tarotKind = 'one';
+
+function moonPhase(d){
+  const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
+  const age = (((d.getTime() - ref) / 86400000) % syn + syn) % syn;
+  const i = Math.floor(age / syn * 8 + 0.5) % 8;
+  return [['\u{1F311}','New moon'],['\u{1F312}','Waxing crescent'],['\u{1F313}','First quarter moon'],['\u{1F314}','Waxing gibbous'],
+          ['\u{1F315}','Full moon'],['\u{1F316}','Waning gibbous'],['\u{1F317}','Last quarter moon'],['\u{1F318}','Waning crescent']][i];
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function pickN(arr, n, rnd){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, n);
+}
+
+function renderTarot(){
+  audio.pause(); clip = false;
+  setTheme(THEMES.tarot);
+  const mp = moonPhase(new Date());
+  $('#moonLine').textContent = mp[0] + ' ' + mp[1] + ' tonight';
+  const box = $('#toneChips'); box.innerHTML = '';
+  [['any', {emoji:'\u2728', label:'Surprise me'}], ...TONE_KEYS.map(k => [k, TONES[k]])].forEach(([k, t]) => {
+    const b = document.createElement('button');
+    b.className = 'tchip' + (k === tarotTone ? ' on' : '');
+    b.textContent = t.emoji + ' ' + t.label;
+    b.addEventListener('click', () => { tarotTone = k; renderTarot(); });
+    box.appendChild(b);
+  });
+  $('#toneNote').textContent = tarotTone === 'any'
+    ? 'Each card gets its own random flavor: serious, funny, Taylor, Massachusetts, a little ritual, or a mixtape.'
+    : 'Every card will come in ' + TONES[tarotTone].label + ' flavor.';
+  show('tarot');
+}
+
+function drawTarot(kind){
+  tarotKind = kind;
+  let rnd = Math.random;
+  if (kind === 'day'){
+    const d = new Date();
+    rnd = mulberry32(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
+  }
+  const n = kind === 'three' ? 3 : 1;
+  const cards = pickN([...TAROT.keys()], n, rnd);
+  const tones = tarotTone === 'any' ? pickN(TONE_KEYS, n, rnd) : Array(n).fill(tarotTone);
+  const ask = $('#tarotAsk').value.trim();
+
+  $('#trKind').textContent = kind === 'day' ? 'Your card of the day' : kind === 'three' ? 'Mind, heart, spirit' : 'Your card';
+  const askEl = $('#trAsk');
+  askEl.textContent = ask ? 'You asked: ' + ask : '';
+  askEl.classList.toggle('hidden', !ask);
+  const row = $('#trCards'); row.innerHTML = '';
+  row.classList.toggle('one', n === 1);
+  const texts = $('#trTexts'); texts.innerHTML = '';
+  $('#trBless').classList.add('hidden');
+  $('#trAgain').classList.add('hidden');
+  $('#trReveal').classList.remove('hidden');
+  $('#trHint').classList.remove('hidden');
+  $('#trAgain').textContent = kind === 'day' ? 'Draw one more card' : 'Draw again';
+
+  const items = cards.map((ci, k) => {
+    const c = TAROT[ci], tk = tones[k], tone = TONES[tk];
+    const slot = document.createElement('div'); slot.className = 'tslot';
+    const btn = document.createElement('button');
+    btn.className = 'tcard';
+    btn.setAttribute('aria-label', (n === 3 ? SPOTS[k] + ' card, ' : 'Card, ') + 'face down. Tap to turn it over.');
+    btn.innerHTML = '<div class="tin"><div class="tb"><span>\u2726</span></div><div class="tf"><div class="rn"></div><div class="gl"></div><div class="nm"></div></div></div>';
+    btn.querySelector('.rn').textContent = c.rn;
+    btn.querySelector('.gl').textContent = c.glyph;
+    btn.querySelector('.nm').textContent = c.name;
+    slot.appendChild(btn);
+    if (n === 3){ const ps = document.createElement('span'); ps.className = 'tpos'; ps.textContent = SPOTS[k]; slot.appendChild(ps); }
+    row.appendChild(slot);
+
+    const tx = document.createElement('div');
+    tx.className = 'rtext hidden';
+    tx.style.setProperty('--tc', tone.color);
+    tx.innerHTML = '<div class="rhead"><span class="ps"></span><b></b><span class="tg"></span></div><p class="sb"></p><p class="ks"></p><p class="bd"></p>';
+    tx.querySelector('.ps').textContent = n === 3 ? SPOTS[k] : '';
+    tx.querySelector('b').textContent = c.name;
+    tx.querySelector('.tg').textContent = tone.emoji + ' ' + tone.tag;
+    tx.querySelector('.sb').textContent = c.sub;
+    tx.querySelector('.sb').classList.toggle('hidden', !c.sub);
+    tx.querySelector('.ks').textContent = c.kw;
+    tx.querySelector('.bd').textContent = c[tk];
+    texts.appendChild(tx);
+    return {btn, tx, done:false};
+  });
+
+  const flip = it => {
+    if (it.done) return;
+    it.done = true;
+    it.btn.classList.add('flipped');
+    it.btn.setAttribute('aria-label', 'Card turned over.');
+    setTimeout(() => it.tx.classList.remove('hidden'), 350);
+    if (items.every(x => x.done)){
+      $('#trHint').classList.add('hidden');
+      $('#trReveal').classList.add('hidden');
+      setTimeout(() => {
+        $('#trBless').textContent = BLESS[Math.floor(Math.random() * BLESS.length)];
+        $('#trBless').classList.remove('hidden');
+        $('#trAgain').classList.remove('hidden');
+      }, 700);
+    }
+  };
+  items.forEach(it => it.btn.addEventListener('click', () => flip(it)));
+  $('#trReveal').onclick = () => items.forEach((it, k) => setTimeout(() => flip(it), k * 350));
+  show('tarotRead');
+}
+
+/* ---------- Wiring ---------- */
+$('#play').addEventListener('click', () => {
+  if (state.answered){
+    if (audio.paused){ const p = audio.play(); if (p && p.catch) p.catch(()=>{}); $('#play').textContent = 'Pause'; }
+    else { audio.pause(); $('#play').textContent = 'Play'; }
+    return;
+  }
+  playSnippet();
+});
+$('#longer').addEventListener('click', () => {
+  if (state.answered || state.level >= CONFIG.levels.length - 1) return;
+  state.level++; $('#status').textContent = '';
+  renderHud(); renderLevels(); playSnippet();
+});
+$('#next').addEventListener('click', nextRound);
+$('#quit').addEventListener('click', leaveSongs);
+$('#toHome').addEventListener('click', leaveSongs);
+$('#saBack').addEventListener('click', renderSongs);
+$('#loadBack').addEventListener('click', () => onBack && onBack());
+$('#demoBtn').addEventListener('click', () => startDeck(DEMO));
+$('#loadDemo').addEventListener('click', () => onDemo && onDemo());
+$('#hubSongs').addEventListener('click', renderSongs);
+$('#hubAlbums').addEventListener('click', renderAlbumArtists);
+$('#hubTarot').addEventListener('click', renderTarot);
+$('#hubKohls').addEventListener('click', openKohls);
+$('#kcBack').addEventListener('click', renderHub);
+$('#kcPlay').addEventListener('click', startKohls);
+$('#kcCount').textContent = KOHLS.length;
+$('#tarotBack').addEventListener('click', renderHub);
+$('#trBack').addEventListener('click', renderTarot);
+$('#spDay').addEventListener('click', () => drawTarot('day'));
+$('#spOne').addEventListener('click', () => drawTarot('one'));
+$('#spThree').addEventListener('click', () => drawTarot('three'));
+$('#trAgain').addEventListener('click', () => drawTarot(tarotKind === 'day' ? 'one' : tarotKind));
+$('#songsBack').addEventListener('click', renderHub);
+$('#aaBack').addEventListener('click', renderHub);
+$('#alBack').addEventListener('click', renderAlbumArtists);
+$('#abQuit').addEventListener('click', () => renderAlbumList(al.albums));
+$('#abOther').addEventListener('click', () => renderAlbumList(al.albums));
+$('#abAgain').addEventListener('click', beginAlbum);
+$('#abCheck').addEventListener('click', checkAlbum);
+$('#abClear').addEventListener('click', () => {
+  if (al.checked) return;
+  if (albumMode === 'pick') al.slots.fill(null); else al.inputs.fill('');
+  renderAlbum();
+});
+$('#modeSeg').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  albumMode = b.dataset.m; syncSeg();
+});
+$('#albumCustomForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#albumCustomArtist').value.trim();
+  if (!name) return;
+  openAlbums({id:'custom-' + norm(name), name, tag:'', artist:name, theme:THEMES.custom});
+});
+$('#again').addEventListener('click', () => { if (state.kohls) return startKohls(); setTheme(state.deck.theme); show('game'); beginRun(); });
+$('#customForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#customArtist').value.trim();
+  if (!name) return;
+  startDeck({id:'custom-' + norm(name), name, tag:'', artist:name, theme:THEMES.custom});
+});
+document.addEventListener('keydown', e => {
+  if ($('#game').classList.contains('hidden')) return;
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (e.key >= '1' && e.key <= '4' && !state.answered){
+    const b = document.querySelectorAll('.opt')[Number(e.key) - 1];
+    if (b && !b.disabled) b.click();
+  } else if (e.key === 'Enter' && state.answered && tag !== 'BUTTON'){
+    nextRound();
+  }
+});
+
+renderHub();
+})();
+</script>
+</body>
+</html>
