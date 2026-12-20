@@ -234,7 +234,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     .ms-tbl td:first-child{width:34%;font-weight:700;background:rgba(90,35,70,.55);color:var(--gold)}
   </style>
   <h1 class="logo">Melissa's Playhouse</h1>
-  <div class="marq"><span>~*~ welcome to my page ~*~ guess the song ~*~ album review ~*~ tarot ~*~ kohl's cash ~*~ jewel tones only ~*~ thanks for the add ~*~ no mint allowed ~*~</span></div>
+  <div class="marq"><span>~*~ welcome to my page ~*~ guess the song ~*~ album review ~*~ tarot ~*~ kohl's cash ~*~ antiquing ~*~ out and about ~*~ theater and movies ~*~ cozy kitchen ~*~ jewel tones only ~*~ thanks for the add ~*~ no mint allowed ~*~</span></div>
 
   <div class="ms-box">
     <div class="ms-h">Melissa</div>
@@ -273,6 +273,16 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 
   <div class="ms-box">
+    <div class="ms-h">More to explore</div>
+    <div class="top4">
+      <button id="hubAntiq" class="t3"><span class="av">&#127994;</span><b>Antiquing</b><small>shops and markets near you</small></button>
+      <button id="hubOut" class="t3"><span class="av">&#128367;&#65039;</span><b>Out &amp; about</b><small>free and women-friendly events</small></button>
+      <button id="hubShow" class="t3"><span class="av">&#127917;</span><b>Theater &amp; movies</b><small>stages, screens and new releases</small></button>
+      <button id="hubKitchen" class="t3"><span class="av">&#127850;</span><b>Cozy kitchen</b><small>find it, make it, take your time</small></button>
+    </div>
+  </div>
+
+  <div class="ms-box">
     <div class="ms-h">About me</div>
     <div class="ms-b" style="font-size:13px;line-height:1.6">Hi! I like jewel tones, velvet, candlelight and knowing every word to the whole album. Look around, play a game, pull a card. Blue, purple and pink forever. Not mint.</div>
   </div>
@@ -282,7 +292,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <table class="ms-tbl">
       <tr><td>Music</td><td>Taylor Swift, One Direction, New Kids on the Block, and the Kohl's Cash playlist</td></tr>
       <tr><td>Colors</td><td>Spellbound, Solstice, Jacaranda, Heliotrope</td></tr>
-      <tr><td>Hobbies</td><td>Tarot, moon watching, spending Kohl's Cash, putting albums in the right order</td></tr>
+      <tr><td>Hobbies</td><td>Tarot, moon watching, antiquing, spending Kohl's Cash, putting albums in the right order</td></tr>
       <tr><td>Who I'd like to meet</td><td>Anyone who also knows the bridge</td></tr>
     </table>
   </div>
@@ -405,6 +415,133 @@ button{font:inherit;color:inherit;cursor:pointer}
     </details>
   </div>
 </section>
+
+<section id="antiq" class="screen plus hidden">
+  <button id="antBack" class="backlink">&larr; Playhouse</button>
+  <div class="hero">
+    <p class="eyebrow">Treasure hunting</p>
+    <h1>Antiquing</h1>
+    <p class="sub">Shops, vintage stores and markets near you.</p>
+  </div>
+  <div class="locbar" data-k="antiq"></div>
+  <div class="seg" id="antKinds">
+    <button data-k="antiques" class="on">Antique shops</button>
+    <button data-k="vintage">Vintage &amp; thrift</button>
+    <button data-k="markets">Markets</button>
+  </div>
+  <div class="seg" id="antRad">
+    <button data-r="5">5 mi</button>
+    <button data-r="15" class="on">15 mi</button>
+    <button data-r="30">30 mi</button>
+  </div>
+  <div class="ms-box"><div class="ms-h" id="antHead">Near you</div><div id="antList"></div></div>
+  <div class="ms-box">
+    <div class="ms-h">More ways to hunt</div>
+    <div class="ms-b">
+      <div class="stack" id="antMore"></div>
+      <p class="note">Shop lists come from OpenStreetMap, which volunteers keep up, so a few shops may be missing. The map buttons above show current hours and reviews. Always check hours before a long drive.</p>
+    </div>
+  </div>
+</section>
+
+<section id="outing" class="screen plus hidden">
+  <button id="outBack" class="backlink">&larr; Playhouse</button>
+  <div class="hero">
+    <p class="eyebrow">Get out of the house</p>
+    <h1>Out &amp; about</h1>
+    <p class="sub">Free and women-friendly things to do, searched fresh for your town.</p>
+  </div>
+  <div class="locbar" data-k="outing"></div>
+  <div class="ms-box">
+    <div class="ms-h">Pick what you're in the mood for</div>
+    <div class="ms-b">
+      <div class="fchips" id="outChips"></div>
+      <div class="qline" id="outQ"></div>
+      <div class="stack" id="outBtns"></div>
+      <p class="note">These buttons open live searches, so you always see what's coming up now. Some events cost money, so look for the price on each one.</p>
+    </div>
+  </div>
+  <div class="ms-box">
+    <div class="ms-h">Women's groups to peek at</div>
+    <div id="outGroups"></div>
+    <p class="note" style="padding:0 12px 12px">Groups come and go, so open the page and look for recent events. Meetup may ask you to make a free account to RSVP.</p>
+  </div>
+</section>
+
+<section id="showtime" class="screen plus hidden">
+  <button id="shBack" class="backlink">&larr; Playhouse</button>
+  <div class="hero">
+    <p class="eyebrow">Curtain call</p>
+    <h1>Theater &amp; movies</h1>
+    <p class="sub">Stages and screens close to home, and what's opening.</p>
+  </div>
+  <div class="locbar" data-k="showtime"></div>
+  <div class="ms-box">
+    <div class="ms-h">Close to home</div>
+    <div id="shLocal"></div>
+  </div>
+  <div class="ms-box">
+    <div class="ms-h">Boston stages</div>
+    <div id="shBoston"></div>
+    <div class="ms-b"><a class="btn ghostbtn" id="shBostonAll" target="_blank" rel="noopener">What's playing in Boston this month</a></div>
+  </div>
+  <div class="ms-box">
+    <div class="ms-h" id="shNowHead">Opening this season</div>
+    <div id="shNow"></div>
+    <div class="ms-b">
+      <a class="btn" id="shTimes" target="_blank" rel="noopener">Showtimes near me</a>
+      <p class="note" id="shNowNote"></p>
+    </div>
+  </div>
+  <div class="ms-box">
+    <div class="ms-h">Venues near you</div>
+    <div class="seg" style="margin:10px 12px 4px" id="shKinds">
+      <button data-k="theatre" class="on">Theaters</button>
+      <button data-k="cinema">Movie theaters</button>
+    </div>
+    <div class="seg" style="margin:6px 12px 8px" id="shRad">
+      <button data-r="10" class="on">10 mi</button>
+      <button data-r="25">25 mi</button>
+    </div>
+    <div id="shList"></div>
+  </div>
+</section>
+
+<section id="kitchen" class="screen plus hidden">
+  <button id="kiBack" class="backlink">&larr; Playhouse</button>
+  <div class="hero">
+    <p class="eyebrow">Take your time</p>
+    <h1>Cozy kitchen</h1>
+    <p class="sub">Type a food you love. Find it, make it at home, and only if you feel like it, meet its cousins.</p>
+  </div>
+  <div class="locbar" data-k="kitchen"></div>
+  <div class="ms-box">
+    <div class="ms-h">My foods</div>
+    <div class="ms-b">
+      <div class="plusrow" style="display:flex;gap:8px">
+        <input id="kiIn" class="tx" placeholder="e.g. chicken nuggets" autocomplete="off" style="flex:1;min-width:0;padding:11px 12px;border:2px inset var(--accent2);border-radius:2px;background:rgba(5,12,30,.85);color:var(--ink);font-family:Verdana,sans-serif">
+        <button id="kiAdd" class="btn inl" style="padding:10px 16px">Add</button>
+      </div>
+      <div class="myfoods" id="kiFoods"></div>
+      <p class="note" id="kiHint">Your list stays on this phone or computer. Nothing is sent anywhere.</p>
+    </div>
+  </div>
+  <div id="kiPanel" class="hidden">
+    <div class="ms-box">
+      <div class="ms-h" id="kiTitle">Food</div>
+      <div class="ms-b" style="padding-bottom:0">
+        <div class="ktabs" id="kiTabs">
+          <button data-t="find" class="on">Find it</button>
+          <button data-t="make">Make it</button>
+          <button data-t="later">Ideas for later</button>
+        </div>
+      </div>
+      <div class="kpane" id="kiPane"></div>
+    </div>
+  </div>
+  <p class="kfoot">Just ideas, at your own pace. Skip anything you like. If you work with a dietitian or therapist on food, they can tailor this to you.</p>
+</section>
+
 
 <section id="albumArtists" class="screen hidden">
   <button id="aaBack" class="backlink">&larr; Playhouse</button>
@@ -603,6 +740,83 @@ h1,h2{font-family:var(--hf);letter-spacing:0}
 #sparks{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
 #sparks span{position:absolute;transform:translate(-50%,-50%);text-shadow:0 0 6px currentColor;animation:sparkfall .85s ease-out forwards}
 @keyframes sparkfall{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+</style>
+<style id="plus">
+/* ---------- Plus: antiquing, out and about, now showing, cozy kitchen ---------- */
+.top4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 10px;padding:12px;align-items:start}
+.top4 .t3 .av{aspect-ratio:auto;height:62px;font-size:30px}
+a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.plus .hero h1{font-size:28px}
+.plus .hero h1::before,.plus .hero h1::after{content:none}
+.plus .btn{width:100%}
+.plus .btn.inl{width:auto}
+.plus .sub{margin-top:6px}
+.plus .stack{display:grid;gap:8px;margin-top:10px}
+.plus .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plus .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.plus .qline{font:12px/1.4 Verdana,sans-serif;color:var(--gold);background:rgba(0,0,0,.35);border:1px dotted var(--accent2);padding:6px 8px;margin-top:8px;word-break:break-word}
+.plus .empty{padding:14px 12px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.plus .err{padding:12px;font-size:13.5px;color:#ffb3c4;line-height:1.5}
+.plus .spinrow{display:flex;gap:10px;align-items:center;padding:14px 12px;font-size:13.5px;color:var(--muted)}
+.plus .spinrow i{width:16px;height:16px;border:2px solid var(--accent2);border-top-color:transparent;border-radius:50%;animation:plusspin .8s linear infinite}
+@keyframes plusspin{to{transform:rotate(360deg)}}
+
+/* location bar */
+.locbar{margin-top:10px;border:2px solid var(--accent2);background:rgba(8,18,42,.84);padding:8px 10px;font-size:13px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lb-top b{color:var(--gold)}
+.linkbtn{background:none;border:0;color:#9fc2ff;text-decoration:underline;font:inherit;font-size:13px;padding:6px 2px;cursor:pointer}
+.lb-panel{margin-top:8px;display:grid;gap:8px}
+.lb-panel .plusrow{display:flex;gap:8px}
+.lb-panel input,.plusrow input.tx{flex:1;min-width:0;padding:11px 12px;border:2px inset var(--accent2);border-radius:2px;background:rgba(5,12,30,.85);color:var(--ink);font-family:Verdana,sans-serif}
+.lb-panel .btn.go{width:auto;padding:10px 16px}
+.lb-msg{font-size:12.5px;color:var(--muted);min-height:1em}
+
+/* segmented controls and filter chips */
+.plus .seg{margin:12px 0 4px}
+.fchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.fchip{padding:8px 12px;border:2px solid var(--line);background:rgba(8,18,42,.82);color:var(--muted);font-size:13px;font-weight:700;border-radius:3px}
+.fchip.on{background:var(--accent);color:var(--ontint);border-color:var(--accent2)}
+
+/* place cards */
+.pcard{padding:11px 12px;border-top:1px dotted rgba(205,184,242,.35)}
+.pcard:first-child{border-top:0}
+.pcard h3{margin:0;font:700 15px/1.25 var(--hf);color:var(--gold)}
+.pcard .pmeta{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.pcard .pmeta b{color:var(--ink)}
+.pcard .pact{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.pcard .pact a{color:#9fc2ff;font-size:13px;text-decoration:underline;padding:4px 0}
+.pcard .pdesc{font-size:13px;line-height:1.5;margin-top:4px}
+.listcap{padding:9px 12px;font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--accent2);background:rgba(90,35,70,.35)}
+
+/* now showing */
+.mv{display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-top:1px dotted rgba(205,184,242,.35)}
+.mv:first-child{border-top:0}
+.mv .d{flex:none;width:58px;font:700 12px/1.3 Verdana,sans-serif;color:var(--gold)}
+.mv b{display:block;font-size:14.5px}
+.mv small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+
+/* cozy kitchen */
+.myfoods{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fd{display:inline-flex;align-items:center;border:2px solid var(--line);background:rgba(8,18,42,.82);border-radius:3px;overflow:hidden}
+.fd button{background:none;border:0;color:var(--ink);padding:9px 12px;font-size:14px;font-weight:700}
+.fd button.x{padding:9px 10px;color:var(--muted);border-left:1px solid var(--line);font-weight:400}
+.fd.on{border-color:var(--accent2);background:linear-gradient(135deg,#5a2346,#1c3a72)}
+.ktabs{display:flex;gap:6px;margin:12px 0 0}
+.ktabs button{flex:1;padding:10px 4px;border:2px solid var(--line);background:rgba(8,18,42,.82);color:var(--muted);font-weight:700;font-size:13px;border-radius:3px}
+.ktabs button.on{background:var(--accent);color:var(--ontint);border-color:var(--accent2)}
+.kpane{padding:12px;font-size:14px;line-height:1.55}
+.kpane h3{margin:0 0 6px;font:700 15px/1.3 var(--hf);color:var(--gold)}
+.kpane ul,.kpane ol{margin:6px 0 10px;padding-left:22px}
+.kpane li{padding:2px 0}
+.kpane .tip{font-size:12.5px;color:var(--muted);margin-top:8px}
+.cousin{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px dotted rgba(205,184,242,.35)}
+.cousin:first-of-type{border-top:0}
+.cousin b{display:block;font-size:14px}
+.cousin small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.cousin button{flex:none;border:2px solid var(--line);background:rgba(8,18,42,.82);color:#9fc2ff;padding:7px 10px;font-size:12.5px;border-radius:3px}
+.tagpick{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.kfoot{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 2px 0;text-align:center}
 </style>
 <style id="ios">
 /* iPhone / iOS Safari touches */
@@ -1943,6 +2157,653 @@ document.addEventListener('keydown', e => {
     nextRound();
   }
 });
+
+/* ===================== Plus: antiquing, out and about, theater and movies, cozy kitchen ===================== */
+(function(){
+  THEMES.antiq   = {bg1:'#2a1240', bg2:'#7a3a55', accent:'#f2b8d4', accent2:'#f2cf8a'};
+  THEMES.outing  = {bg1:'#0f2a55', bg2:'#5a2a7a', accent:'#b9a2ff', accent2:'#9fd0ff'};
+  THEMES.showtime= {bg1:'#3a0f3a', bg2:'#0b2545', accent:'#ff8fc7', accent2:'#cdb8f2'};
+  THEMES.kitchen = {bg1:'#1a2a5a', bg2:'#6a2a5a', accent:'#f0a8d8', accent2:'#f2cf8a'};
+
+  /* ---------- tiny helpers ---------- */
+  function h(tag, props, kids){
+    const el = document.createElement(tag);
+    if (props) for (const k in props){
+      const v = props[k]; if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.slice(0,2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(c => { if (c == null || c === false) return; el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function safeUrl(u){
+    if (!u) return null; u = String(u).trim();
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return /^https?:\/\//i.test(u) ? u : null;
+    return /^[\w.-]+\.[a-z]{2,}/i.test(u) ? 'https://' + u : null;
+  }
+  function safeTel(p){ const d = String(p || '').replace(/[^\d+]/g, ''); return d.length >= 7 ? 'tel:' + d : null; }
+  function link(text, href){ return h('a', {href, target:'_blank', rel:'noopener', text}); }
+  function webSearchURL(q){ return 'https://www.google.com/search?q=' + encodeURIComponent(q); }
+  function mapSearchURL(q){
+    return IOS ? 'https://maps.apple.com/?q=' + encodeURIComponent(q) + '&sll=' + LOC.lat + ',' + LOC.lon
+               : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' near ' + LOC.name);
+  }
+  function mapPlaceURL(q){
+    return IOS ? 'https://maps.apple.com/?q=' + encodeURIComponent(q) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  }
+  function mapDirURL(lat, lon, name){
+    return IOS ? 'https://maps.apple.com/?daddr=' + lat + ',' + lon + '&q=' + encodeURIComponent(name || '')
+               : 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon;
+  }
+  function miles(a, b, c, d){
+    const R = 3958.8, r = x => x * Math.PI / 180, dLa = r(c - a), dLo = r(d - b);
+    const s = Math.sin(dLa/2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dLo/2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  async function jfetch(url, opts, ms){
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 15000);
+    try {
+      const r = await fetch(url, Object.assign({}, opts || {}, {signal: c.signal}));
+      if (!r.ok) throw new Error('http ' + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  function setSeg(box, attr, val){ box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.getAttribute(attr) === String(val))); }
+
+  /* ---------- location (default Medford, MA) ---------- */
+  const DEFAULT_LOC = {name:'Medford, MA', lat:42.4184, lon:-71.1062};
+  let LOC = (function(){
+    try {
+      const j = JSON.parse(localStorage.getItem('nts-loc') || 'null');
+      if (j && isFinite(j.lat) && isFinite(j.lon) && typeof j.name === 'string') return j;
+    } catch(e){}
+    return Object.assign({}, DEFAULT_LOC);
+  })();
+  let CUR = '';
+  const REFRESH = {};
+  function saveLoc(){ try { localStorage.setItem('nts-loc', JSON.stringify(LOC)); } catch(e){} }
+  function paintLoc(){ document.querySelectorAll('.locbar .lb-name').forEach(e => { e.textContent = LOC.name; }); }
+  function setLoc(l){ LOC = l; saveLoc(); paintLoc(); if (REFRESH[CUR]) REFRESH[CUR](); }
+  async function geocode(q){
+    const a = await jfetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&addressdetails=1&q=' + encodeURIComponent(q), null, 12000);
+    if (!a || !a.length) return null;
+    const r = a[0], ad = r.address || {};
+    const town = ad.city || ad.town || ad.village || ad.hamlet || ad.suburb || ad.county || r.name || q;
+    const st = (ad['ISO3166-2-lvl4'] || '').split('-')[1] || '';
+    return {name: st ? town + ', ' + st : town, lat: +r.lat, lon: +r.lon};
+  }
+  async function reverseName(lat, lon){
+    try {
+      const r = await jfetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&addressdetails=1&lat=' + lat + '&lon=' + lon, null, 9000);
+      const ad = (r && r.address) || {};
+      const town = ad.city || ad.town || ad.village || ad.hamlet || ad.suburb;
+      const st = (ad['ISO3166-2-lvl4'] || '').split('-')[1] || '';
+      return town ? (st ? town + ', ' + st : town) : 'Your location';
+    } catch(e){ return 'Your location'; }
+  }
+  function buildLocBars(){
+    document.querySelectorAll('.locbar').forEach(bar => {
+      bar.textContent = '';
+      const top = h('div', {class:'lb-top'}, [
+        h('span', {}, ['Near ', h('b', {class:'lb-name', text: LOC.name})]),
+        h('button', {class:'linkbtn lb-change', type:'button', text:'change'})
+      ]);
+      const panel = h('div', {class:'lb-panel hidden'}, [
+        h('div', {class:'plusrow'}, [
+          h('input', {class:'lb-in', placeholder:'Town or zip, e.g. Stoneham or 02180', autocomplete:'off', autocapitalize:'words'}),
+          h('button', {class:'btn go lb-go', type:'button', text:'Go'})
+        ]),
+        h('button', {class:'btn ghostbtn lb-gps', type:'button', text:'Use my location'}),
+        h('div', {class:'lb-msg'})
+      ]);
+      bar.append(top, panel);
+    });
+  }
+  async function locGo(bar){
+    const q = bar.querySelector('.lb-in').value.trim(), msg = bar.querySelector('.lb-msg');
+    if (!q){ msg.textContent = 'Type a town or zip first.'; return; }
+    msg.textContent = 'Looking...';
+    try {
+      const g = await geocode(q);
+      if (!g){ msg.textContent = "Couldn't find that place. Try a town and state, like Stoneham MA."; return; }
+      msg.textContent = ''; bar.querySelector('.lb-panel').classList.add('hidden'); setLoc(g);
+    } catch(e){ msg.textContent = "Couldn't reach the map lookup. Check your connection and try again."; }
+  }
+  function locGps(bar){
+    const msg = bar.querySelector('.lb-msg');
+    if (!navigator.geolocation){ msg.textContent = "This browser can't share a location. Type a town instead."; return; }
+    msg.textContent = 'Asking for your location...';
+    navigator.geolocation.getCurrentPosition(async pos => {
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+      msg.textContent = 'Found you. Looking up the town...';
+      const name = await reverseName(lat, lon);
+      msg.textContent = ''; bar.querySelector('.lb-panel').classList.add('hidden');
+      setLoc({name, lat, lon});
+    }, err => {
+      msg.textContent = err && err.code === 1 ? 'Location is blocked for this page. You can still type a town.' : "Couldn't get your location. Type a town instead.";
+    }, {enableHighAccuracy:false, timeout:12000, maximumAge:600000});
+  }
+  document.addEventListener('click', e => {
+    const bar = e.target.closest && e.target.closest('.locbar'); if (!bar) return;
+    if (e.target.closest('.lb-change')) bar.querySelector('.lb-panel').classList.toggle('hidden');
+    else if (e.target.closest('.lb-go')) locGo(bar);
+    else if (e.target.closest('.lb-gps')) locGps(bar);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('lb-in')) locGo(e.target.closest('.locbar'));
+  });
+
+  /* ---------- nearby places from OpenStreetMap ---------- */
+  const MI = 1609.34, PCACHE = {};
+  async function overpass(body){
+    const eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+    let err;
+    for (const ep of eps){
+      try {
+        const j = await jfetch(ep, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'data=' + encodeURIComponent(body)}, 25000);
+        return (j && j.elements) || [];
+      } catch(e){ err = e; }
+    }
+    throw err || new Error('overpass');
+  }
+  function toPlace(el){
+    const t = el.tags || {};
+    const lat = el.lat != null ? el.lat : el.center && el.center.lat, lon = el.lon != null ? el.lon : el.center && el.center.lon;
+    if (lat == null || lon == null) return null;
+    const street = ((t['addr:housenumber'] || '') + ' ' + (t['addr:street'] || '')).trim();
+    const addr = [street, t['addr:city'] || ''].filter(Boolean).join(', ');
+    return {name: t.name || '', lat, lon, dist: miles(LOC.lat, LOC.lon, lat, lon), addr,
+      hours: t.opening_hours || '', phone: t.phone || t['contact:phone'] || '', web: t.website || t['contact:website'] || ''};
+  }
+  async function loadPlaces(cacheKey, clauses, mi){
+    const key = cacheKey + '|' + mi + '|' + LOC.lat.toFixed(2) + ',' + LOC.lon.toFixed(2);
+    if (PCACHE[key]) return PCACHE[key];
+    const r = Math.round(mi * MI);
+    const q = '[out:json][timeout:25];(' + clauses.map(c => c(r)).join('') + ');out center tags 150;';
+    const els = await overpass(q);
+    const seen = new Set(), out = [];
+    els.forEach(el => {
+      const p = toPlace(el); if (!p) return;
+      const k = (p.name || '?').toLowerCase() + '|' + p.lat.toFixed(3) + ',' + p.lon.toFixed(3);
+      if (seen.has(k)) return; seen.add(k); out.push(p);
+    });
+    out.sort((a, b) => a.dist - b.dist);
+    PCACHE[key] = out; return out;
+  }
+  const around = (filter) => (r) => 'nwr' + filter + '(around:' + r + ',' + LOC.lat + ',' + LOC.lon + ');';
+  function placeCard(p, blank){
+    const name = p.name || blank;
+    const meta = [h('b', {text: p.dist < 0.1 ? 'Right here' : p.dist.toFixed(1) + ' mi away'})];
+    if (p.addr) meta.push(' · ' + p.addr);
+    const kids = [h('h3', {text: name}), h('div', {class:'pmeta'}, meta)];
+    if (p.hours) kids.push(h('div', {class:'pmeta', text:'Hours listed: ' + p.hours.replace(/;\s*/g, ' · ')}));
+    const acts = [link('Directions', mapDirURL(p.lat, p.lon, name))];
+    const w = safeUrl(p.web); if (w) acts.push(link('Website', w));
+    const tel = safeTel(p.phone); if (tel) acts.push(h('a', {href: tel, text:'Call'}));
+    kids.push(h('div', {class:'pact'}, acts));
+    return h('div', {class:'pcard'}, kids);
+  }
+  function showSpin(box, msg){ box.textContent = ''; box.appendChild(h('div', {class:'spinrow'}, [h('i'), h('span', {text: msg})])); }
+  function showErr(box, msg, retry){
+    box.textContent = '';
+    const kids = [h('div', {text: msg})];
+    if (retry) kids.push(h('button', {class:'linkbtn', type:'button', text:'Try again', onclick: retry}));
+    box.appendChild(h('div', {class:'err'}, kids));
+  }
+  function renderPlaces(box, places, blank, emptyMsg, cap){
+    box.textContent = '';
+    if (!places.length){ box.appendChild(h('div', {class:'empty', text: emptyMsg})); return; }
+    places.slice(0, cap || 40).forEach(p => box.appendChild(placeCard(p, blank)));
+  }
+  const NET_MSG = "Couldn't load the map data. This works when the page is opened in your regular browser with a connection. The map buttons below still work.";
+
+  /* ---------- Antiquing ---------- */
+  const ANT = {kind:'antiques', r:15};
+  const ANT_KINDS = {
+    antiques: {label:'Antique shops', blank:'Antique shop (name not listed)', clauses:[around('["shop"="antiques"]')]},
+    vintage:  {label:'Vintage and thrift stores', blank:'Thrift or vintage shop (name not listed)', clauses:[around('["shop"~"^(second_hand|charity)$"]')]},
+    markets:  {label:'Markets', blank:'Market (name not listed)', clauses:[around('["amenity"="marketplace"]')]}
+  };
+  async function loadAnt(){
+    const k = ANT_KINDS[ANT.kind], box = $('#antList');
+    $('#antHead').textContent = k.label + ' near ' + LOC.name;
+    showSpin(box, 'Looking around ' + LOC.name + '...');
+    const my = ANT.kind + ANT.r + LOC.name; ANT.token = my;
+    try {
+      const ps = await loadPlaces('ant-' + ANT.kind, k.clauses, ANT.r);
+      if (ANT.token !== my) return;
+      $('#antHead').textContent = ps.length + ' ' + k.label.toLowerCase() + ' within ' + ANT.r + ' mi of ' + LOC.name;
+      renderPlaces(box, ps, k.blank, 'Nothing listed in this range. Try a wider range, another tab, or the map buttons below.');
+    } catch(e){ if (ANT.token === my) showErr(box, NET_MSG, loadAnt); }
+    renderAntMore();
+  }
+  function renderAntMore(){
+    const box = $('#antMore'); box.textContent = '';
+    [['Antique stores on the map', 'antique stores'], ['Antique malls and co-ops', 'antique mall'], ['Consignment and vintage', 'vintage consignment shop']]
+      .forEach(a => box.appendChild(h('a', {class:'btn ghostbtn', href: mapSearchURL(a[1]), target:'_blank', rel:'noopener', text:a[0]})));
+    [['Estate sales near me', 'estate sales near ' + LOC.name], ['Antique shows and flea markets', 'antique shows flea markets near ' + LOC.name + ' this month']]
+      .forEach(a => box.appendChild(h('a', {class:'btn ghostbtn', href: webSearchURL(a[1]), target:'_blank', rel:'noopener', text:a[0]})));
+  }
+  function openAntiq(){
+    audio.pause(); CUR = 'antiq'; setTheme(THEMES.antiq); show('antiq'); paintLoc(); loadAnt();
+  }
+  REFRESH.antiq = loadAnt;
+  $('#antKinds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ANT.kind = b.dataset.k; setSeg($('#antKinds'), 'data-k', ANT.kind); loadAnt(); });
+  $('#antRad').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ANT.r = +b.dataset.r; setSeg($('#antRad'), 'data-r', ANT.r); loadAnt(); });
+  $('#antBack').addEventListener('click', renderHub);
+
+  /* ---------- Out and about ---------- */
+  const OUT_CHIPS = [['free','Free'], ['women',"Women's events"], ['weekend','This weekend'], ['crafts','Crafts'], ['outdoors','Outdoors'], ['books','Book clubs'], ['wellness','Wellness'], ['music','Live music'], ['markets','Markets and fairs']];
+  const OUT_WORD = {crafts:'craft', outdoors:'outdoor', books:'book club', wellness:'wellness', music:'live music', markets:'markets and fairs'};
+  const OUT_SEL = new Set(['free', 'women']);
+  const OUT_GROUPS = [
+    {name:'Gather', desc:'Social events just for women: game nights, crafting, local festivals and day trips, mostly around Watertown, MA.', href:'https://www.meetup.com/gather-events-for-women/'},
+    {name:'Women of Culture Boston', desc:'For women who love art, culture and community.', href:'https://www.meetup.com/women-of-culture-boston'},
+    {name:'Active and Creative Women Only Friends, North Shore and Boston', desc:'A Meetup group listed in Melrose, MA.', search:'site:meetup.com "Active and Creative Women Only Friends"'},
+    {name:'Women Outdoors, Eastern Massachusetts', desc:'An outdoors Meetup group listed in Jamaica Plain.', search:'site:meetup.com Women Outdoors Eastern Massachusetts'}
+  ];
+  function outQuery(){
+    const w = [];
+    if (OUT_SEL.has('free')) w.push('free');
+    if (OUT_SEL.has('women')) w.push("women's");
+    ['crafts', 'outdoors', 'books', 'wellness', 'music', 'markets'].forEach(k => { if (OUT_SEL.has(k)) w.push(OUT_WORD[k]); });
+    w.push('events');
+    return w.join(' ') + ' near ' + LOC.name + (OUT_SEL.has('weekend') ? ' this weekend' : '');
+  }
+  function renderOut(){
+    const box = $('#outChips'); box.textContent = '';
+    OUT_CHIPS.forEach(c => box.appendChild(h('button', {class:'fchip' + (OUT_SEL.has(c[0]) ? ' on' : ''), type:'button', 'data-k':c[0], text:c[1]})));
+    const q = outQuery();
+    $('#outQ').textContent = 'Searching for: ' + q;
+    const b = $('#outBtns'); b.textContent = '';
+    const lib = /^medford/i.test(LOC.name)
+      ? ['Medford Public Library calendar', 'https://medfordlibrary.org/events']
+      : ['Library event calendars nearby', webSearchURL('public library events adults free near ' + LOC.name)];
+    [['Search the web', webSearchURL(q), ''], ['Eventbrite', webSearchURL('site:eventbrite.com ' + q), ' ghostbtn'], ['Meetup', webSearchURL('site:meetup.com ' + q), ' ghostbtn'], [lib[0], lib[1], ' ghostbtn']]
+      .forEach(a => b.appendChild(h('a', {class:'btn' + a[2], href:a[1], target:'_blank', rel:'noopener', text:a[0]})));
+    const g = $('#outGroups'); g.textContent = '';
+    OUT_GROUPS.forEach(x => {
+      const acts = [link(x.href ? 'Open the group page' : 'Find the group', x.href || webSearchURL(x.search))];
+      g.appendChild(h('div', {class:'pcard'}, [h('h3', {text:x.name}), h('div', {class:'pdesc', text:x.desc}), h('div', {class:'pact'}, acts)]));
+    });
+  }
+  function openOuting(){ audio.pause(); CUR = 'outing'; setTheme(THEMES.outing); show('outing'); paintLoc(); renderOut(); }
+  REFRESH.outing = renderOut;
+  $('#outChips').addEventListener('click', e => {
+    const b = e.target.closest('.fchip'); if (!b) return;
+    const k = b.dataset.k; if (OUT_SEL.has(k)) OUT_SEL.delete(k); else OUT_SEL.add(k);
+    renderOut();
+  });
+  $('#outBack').addEventListener('click', renderHub);
+
+  /* ---------- Theater and movies ---------- */
+  const SH = {kind:'theatre', r:10};
+  const LOCAL_STAGES = [
+    {name:'Greater Boston Stage Company', meta:'395 Main St, Stoneham, MA', desc:'A professional regional theatre with a mainstage season. It used to be called Stoneham Theatre.', web:'https://www.greaterbostonstage.org/', q:'Greater Boston Stage Company, 395 Main St, Stoneham, MA 02180'},
+    {name:'Chevalier Theatre', meta:'30 Forest St, Medford, MA', desc:"Medford's city-owned theatre, with concerts, comedy and live shows.", web:'https://chevaliertheatre.com/', q:'Chevalier Theatre, 30 Forest St, Medford, MA 02155'}
+  ];
+  const BOSTON_STAGES = [
+    {name:'SpeakEasy Stage Company', desc:'Contemporary plays and musicals, based in the South End.', web:'https://speakeasystage.com/'},
+    {name:'The Huntington', desc:'264 Huntington Ave, Boston.'},
+    {name:'Lyric Stage Boston', desc:'A Boston company staging plays and musicals.'},
+    {name:'Central Square Theater', desc:'In Cambridge.'},
+    {name:'Apollinaire Theatre Company', desc:'A Boston-area theatre company.'}
+  ];
+  const NOW_ASOF = 'Dec 20, 2026';
+  const NOW = [
+    ['Dec 18', 'Avengers: Doomsday', 'Wide release. Action, adventure and sci-fi.'],
+    ['Dec 18', "It's a Wonderful Life", '80th anniversary screenings. Limited release, so check your local theater.'],
+    ['Dec 11', 'Jumanji: Open World', 'Wide release. Adventure comedy.'],
+    ['Dec 4', 'Violent Night 2', 'Wide release. Holiday action comedy, rated R.'],
+    ['Dec 25', 'Werwulf', 'Limited release. A werewolf horror film from director Robert Eggers.']
+  ];
+  function stageCard(s){
+    const acts = [];
+    acts.push(link(s.web ? 'Website and tickets' : 'Search tickets', s.web || webSearchURL(s.name + ' tickets')));
+    acts.push(link('Map', mapPlaceURL(s.q || s.name + ' Massachusetts')));
+    const kids = [h('h3', {text:s.name})];
+    if (s.meta) kids.push(h('div', {class:'pmeta', text:s.meta}));
+    kids.push(h('div', {class:'pdesc', text:s.desc}), h('div', {class:'pact'}, acts));
+    return h('div', {class:'pcard'}, kids);
+  }
+  async function loadShowVenues(){
+    const box = $('#shList');
+    showSpin(box, 'Looking around ' + LOC.name + '...');
+    const my = SH.kind + SH.r + LOC.name; SH.token = my;
+    const cl = SH.kind === 'theatre' ? [around('["amenity"="theatre"]')] : [around('["amenity"="cinema"]')];
+    try {
+      const ps = await loadPlaces('sh-' + SH.kind, cl, SH.r);
+      if (SH.token !== my) return;
+      renderPlaces(box, ps, SH.kind === 'theatre' ? 'Theater (name not listed)' : 'Movie theater (name not listed)', 'Nothing listed in this range. Try 25 miles.');
+    } catch(e){ if (SH.token === my) showErr(box, NET_MSG, loadShowVenues); }
+  }
+  function renderShow(){
+    const l = $('#shLocal'); l.textContent = ''; LOCAL_STAGES.forEach(s => l.appendChild(stageCard(s)));
+    const b = $('#shBoston'); b.textContent = ''; BOSTON_STAGES.forEach(s => b.appendChild(stageCard(s)));
+    $('#shBostonAll').href = webSearchURL("Boston theater what's playing this month");
+    $('#shTimes').href = webSearchURL('movie showtimes near ' + LOC.name);
+    $('#shNowHead').textContent = 'Opening this season';
+    const n = $('#shNow'); n.textContent = '';
+    NOW.forEach(m => n.appendChild(h('div', {class:'mv'}, [h('div', {class:'d', text:m[0]}), h('div', {}, [h('b', {text:m[1]}), h('small', {text:m[2]})])])));
+    $('#shNowNote').textContent = 'A snapshot from public release calendars as of ' + NOW_ASOF + ', not a live list. Tap Showtimes to see what is playing near ' + LOC.name + ' today.';
+    loadShowVenues();
+  }
+  function openShow(){ audio.pause(); CUR = 'showtime'; setTheme(THEMES.showtime); show('showtime'); paintLoc(); renderShow(); }
+  REFRESH.showtime = renderShow;
+  $('#shKinds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SH.kind = b.dataset.k; setSeg($('#shKinds'), 'data-k', SH.kind); loadShowVenues(); });
+  $('#shRad').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SH.r = +b.dataset.r; setSeg($('#shRad'), 'data-r', SH.r); loadShowVenues(); });
+  $('#shBack').addEventListener('click', renderHub);
+
+  /* ---------- Cozy kitchen ---------- */
+  /* id, name, aliases, tags, where to find, recipe {time, ing, steps} or null, cousins [[name, why], ...] */
+  const FOODS = [
+    {id:'nuggets', n:'Chicken nuggets', a:['nuggets','chicken tenders','tenders','chicken strips','chicken fingers','tendies'], t:['crunchy','savory','hot'],
+      aisle:'The frozen aisle, or most fast food and pub menus.',
+      r:{time:'30 min', ing:['1 lb chicken breast, cut into bite-size pieces','2 tbsp flour','1 egg, beaten','1/2 cup breadcrumbs, plain or panko','1/2 tsp salt'],
+        steps:['Heat the oven to 425°F (220°C) and line a pan with parchment.','Put the flour in one bowl, the beaten egg in a second, and the breadcrumbs mixed with the salt in a third.','Dip each piece in flour, then egg, then crumbs, pressing so they stick.','Bake 15 to 18 minutes, flipping once, until golden and cooked through (165°F / 74°C inside).']},
+      c:[['Chicken tenders or strips','Same coating, a longer shape.'],['Popcorn chicken','The same crunch in smaller bites.'],['Breaded chicken cutlet','A bigger piece with the same crispy coating.'],['A different breading, like cornflake or panko','Same food, a slightly different crunch.'],['Grilled chicken strips','Same chicken with no coating.']]},
+    {id:'fries', n:'French fries', a:['fries','chips and fries','steak fries'], t:['crunchy','salty','hot'],
+      aisle:'The frozen aisle, or most fast food places and diners.',
+      r:{time:'40 min', ing:['2 large russet potatoes, cut into sticks','2 tbsp oil','1/2 tsp salt'],
+        steps:['Heat the oven to 425°F (220°C).','Pat the potato sticks dry, then toss with the oil and salt.','Spread in a single layer on a pan, with space between.','Bake 25 to 30 minutes, flipping halfway, until golden and crisp.']},
+      c:[['Waffle fries, crinkle fries or tater tots','The same potato and salt in a new shape.'],['Hash browns','Shredded potato, still crispy and salty.'],['Potato wedges','Thicker, a little softer inside.'],['Sweet potato fries','The same shape, a bit sweeter.'],['Baked potato with butter and salt','Soft instead of crunchy.']]},
+    {id:'pizza', n:'Pizza', a:['cheese pizza','plain pizza','pizza slice'], t:['savory','cheesy','hot'],
+      aisle:'The frozen aisle, the bakery, or a pizza place.',
+      r:{time:'20 min', ing:['4 English muffins, split','1/2 cup pizza sauce','1 1/2 cups shredded mozzarella'],
+        steps:['Heat the oven to 400°F (200°C).','Toast the muffin halves for 2 to 3 minutes.','Spread on sauce and sprinkle with cheese.','Bake 8 to 10 minutes until the cheese is bubbly.']},
+      c:[['Pizza bagels or English muffin pizzas','The same sauce and cheese on a smaller base.'],['Cheese quesadilla','Melted cheese, golden on the outside.'],['Cheesy garlic bread','The same bready, cheesy feel.'],['Flatbread pizza','A thinner crust with the same toppings.'],['Pizza with one new topping on half a slice','Only if you want to experiment.']]},
+    {id:'mac', n:'Mac and cheese', a:['mac & cheese','macaroni','macaroni and cheese','mac n cheese','mac and cheese'], t:['soft','creamy','cheesy','hot'],
+      aisle:'The pasta aisle for boxed, or the refrigerated section.',
+      r:{time:'25 min', ing:['8 oz elbow macaroni','2 tbsp butter','2 tbsp flour','1 1/2 cups milk','2 cups shredded cheddar','1/2 tsp salt'],
+        steps:['Boil the macaroni following the package, then drain.','In the pot, melt the butter, stir in the flour for 1 minute, then slowly whisk in the milk.','Stir 3 to 4 minutes until thick, then turn off the heat.','Stir in the cheese and salt, then mix in the pasta.']},
+      c:[['Shells and cheese','The same sauce on a different shape.'],['Buttered noodles with grated cheese','The same pasta with a lighter sauce.'],['Baked ziti with cheese','Pasta and cheese, baked.'],['Mac and cheese with white cheddar','A slightly different cheese taste.']]},
+    {id:'pasta', n:'Plain pasta', a:['pasta','buttered noodles','noodles','spaghetti','buttered pasta'], t:['soft','plain','hot'],
+      aisle:'The pasta aisle, or the refrigerated section for fresh pasta.',
+      r:{time:'15 min', ing:['8 oz pasta','1 tbsp butter','Pinch of salt'],
+        steps:['Boil the pasta in salted water following the package.','Drain, then toss with the butter and salt while hot.']},
+      c:[['A different pasta shape','The same taste in a new shape.'],['Pasta with butter and parmesan','A little more flavor.'],['Pasta with olive oil and garlic salt','Mild and simple.'],['Pasta with smooth tomato sauce','As little sauce as you like.'],['Gnocchi','Soft little potato dumplings.']]},
+    {id:'toast', n:'Toast', a:['bread','white bread','sandwich bread','buttered toast'], t:['plain','crunchy','hot'],
+      aisle:'The bread aisle or the bakery.', r:null,
+      c:[['Bagel','Chewier, with the same plain taste.'],['English muffin','Nooks and crannies, still plain.'],['Cinnamon toast','The same toast with a little sugar and cinnamon.'],['Texas toast or brioche','Thicker and softer.'],['Waffle','Toasty and warm, a bit sweeter.']]},
+    {id:'waffles', n:'Waffles or pancakes', a:['waffles','pancakes','waffle','pancake','eggo'], t:['soft','sweet','hot'],
+      aisle:'The frozen aisle for waffles, and the breakfast aisle for pancake mix.',
+      r:{time:'20 min', ing:['1 cup flour','1 tbsp sugar','2 tsp baking powder','1/4 tsp salt','1 cup milk','1 egg','2 tbsp melted butter'],
+        steps:['Whisk the flour, sugar, baking powder and salt in a bowl.','In another bowl, whisk the milk, egg and melted butter.','Pour the wet into the dry and stir until just mixed.','Cook spoonfuls on a greased pan over medium heat, 2 to 3 minutes per side.']},
+      c:[['French toast sticks','The same sweet breakfast flavors, a little eggier.'],['Crepes','Thin pancakes.'],['Waffle sticks','The same waffle in a new shape.'],['Pancakes with one add-in','A few mini chocolate chips in half the batch.']]},
+    {id:'cereal', n:'Cereal', a:['cheerios','corn flakes','frosted flakes','dry cereal'], t:['crunchy','sweet','cold'],
+      aisle:'The cereal aisle.',
+      r:{time:'20 min', ing:['3 tbsp butter','10 oz bag mini marshmallows','6 cups crispy rice cereal'],
+        steps:['Melt the butter and marshmallows together in a big pot over low heat, stirring.','Stir in the cereal until coated.','Press into a greased pan and let cool 30 minutes, then cut into squares.']},
+      c:[['A cereal with a similar shape','The same crunch, a new flavor.'],['Cereal as a dry snack','By the handful, no milk.'],['Cereal bars','Cereal pressed together, a little chewier.'],['Granola clusters','A bigger crunch with similar sweetness.'],['Cereal with oat milk','A different milk, if you are curious.']]},
+    {id:'crackers', n:'Crackers', a:['goldfish','ritz','cheez-its','cheese crackers','saltines','cheddar crackers'], t:['crunchy','salty','cold'],
+      aisle:'The snack or cracker aisle.',
+      r:{time:'35 min', ing:['1 cup flour','1/2 tsp salt','4 tbsp cold butter, cubed','1 cup shredded sharp cheddar','2 to 3 tbsp cold water'],
+        steps:['Heat the oven to 350°F (175°C).','Rub the butter into the flour and salt, then mix in the cheese until crumbly.','Add the water a spoonful at a time until a dough forms.','Roll out thin, cut into squares and prick with a fork.','Bake 15 to 18 minutes until golden, then cool so they crisp.']},
+      c:[['Another cracker brand','The same crunch, a different flavor.'],['Pretzel crisps','Salty and crunchy in a flat shape.'],['Pita chips','Salty crunch with a bit more chew.'],['Crackers with a slice of cheese','Two familiar tastes together.'],['Rice crackers','Lighter, still salty and crisp.']]},
+    {id:'pretzels', n:'Pretzels', a:['pretzel','pretzel sticks','pretzel twists'], t:['crunchy','salty','cold'],
+      aisle:'The snack aisle.', r:null,
+      c:[['Pretzel rods or twists','The same taste in a new shape.'],['Pretzel crisps','Flat and extra crunchy.'],['Soft pretzel','The same salty taste, soft and warm.'],['Pretzel bites','Small and soft.'],['Chocolate-covered pretzels','Salty and sweet together.']]},
+    {id:'chips', n:'Potato chips', a:['chips','crisps','lays','kettle chips'], t:['crunchy','salty','cold'],
+      aisle:'The snack aisle.',
+      r:{time:'35 min', ing:['2 potatoes, sliced very thin','1 tbsp oil','Salt'],
+        steps:['Heat the oven to 400°F (200°C) and line a pan with parchment.','Toss the slices with the oil and salt, then spread in a single layer.','Bake 15 to 25 minutes, flipping once, and watch closely so they do not burn.','They crisp up as they cool.']},
+      c:[['Kettle-cooked chips','The same flavor, extra crunchy.'],['Ridged chips','The same potato with more texture.'],['Tortilla chips','Corn instead of potato.'],['Veggie straws','Light, salty and crunchy.'],['Popcorn','Salty crunch in a different form.']]},
+    {id:'popcorn', n:'Popcorn', a:['kettle corn','microwave popcorn'], t:['crunchy','salty','hot'],
+      aisle:'The snack aisle, or the movie theater.',
+      r:{time:'10 min', ing:['3 tbsp oil','1/2 cup popcorn kernels','Salt'],
+        steps:['Heat the oil in a big pot with 3 kernels and a lid.','When those pop, add the rest, cover, and shake the pot over medium heat.','When the popping slows to a couple of seconds apart, pour into a bowl and salt.']},
+      c:[['Kettle corn','A little sweet and salty.'],['Puffed corn snacks','Lighter and airier.'],['Caramel corn','Sweeter and a bit stickier.'],['Rice cakes','Crisp and plain.']]},
+    {id:'rice', n:'Plain rice', a:['rice','white rice','steamed rice'], t:['soft','plain','hot'],
+      aisle:'The rice aisle, or a quick microwave pouch.',
+      r:{time:'25 min', ing:['1 cup long-grain white rice','2 cups water','Pinch of salt','1 tsp butter'],
+        steps:['Rinse the rice, then bring it to a boil with the water and salt.','Cover and cook on low for 15 to 18 minutes.','Rest 5 minutes covered, then fluff with a fork and stir in the butter.']},
+      c:[['Rice with butter and salt','A little more flavor.'],['Sticky or sushi rice','The same grain, a bit stickier.'],['Rice pilaf','Rice with mild seasoning.'],['Puffed rice cakes','Crisp instead of soft.'],['Plain fried rice','Warm and savory.']]},
+    {id:'burger', n:'Hamburger', a:['burger','plain burger','cheeseburger','burgers'], t:['savory','soft','hot'],
+      aisle:'The meat counter, or most diners and drive-throughs.',
+      r:{time:'20 min', ing:['1 lb ground beef','1/2 tsp salt','1/4 tsp pepper','4 buns'],
+        steps:['Mix the beef with the salt and pepper and shape into 4 patties a little wider than the buns.','Cook in a hot pan 4 to 5 minutes per side until 160°F (71°C) inside.','Toast the buns and assemble.']},
+      c:[['Cheeseburger','Add a slice of cheese.'],['Sliders','Smaller, with the same flavors.'],['Plain meatballs','The same meat in a different shape.'],['Chicken burger','A similar bun and shape with a different meat.'],['Hot dog','A cousin in a bun.']]},
+    {id:'hotdog', n:'Hot dog', a:['hot dogs','hotdog','corn dog','corn dogs'], t:['savory','soft','hot'],
+      aisle:'The refrigerated meat section, or any ballpark.',
+      r:{time:'10 min', ing:['Hot dogs','Buns'],
+        steps:['Simmer the hot dogs in water for about 5 minutes, or pan fry 5 to 7 minutes, until hot all the way through.','Toast the buns and serve.']},
+      c:[['Corn dog','The same hot dog with a cornbread coating.'],['Pigs in a blanket','Little hot dogs in soft dough.'],['Sausage in a bun','A slightly different flavor.'],['Chicken sausage','A milder cousin.']]},
+    {id:'grilledcheese', n:'Grilled cheese', a:['cheese sandwich','toasted cheese','grilled cheese sandwich'], t:['crunchy','cheesy','hot'],
+      aisle:'The bread aisle and the cheese section.',
+      r:{time:'10 min', ing:['2 slices bread','2 slices cheese','1 tbsp butter'],
+        steps:['Butter the outsides of the bread and put the cheese between the slices.','Cook in a pan over medium-low heat 3 to 4 minutes per side until golden and melted.']},
+      c:[['Quesadilla','The same melted cheese in a tortilla.'],['Cheese toast under the broiler','Open-faced with crispy edges.'],['Grilled cheese on sourdough or Texas toast','A different bread.'],['Grilled cheese with tomato soup for dipping','A smooth, warm side.'],['A different cheese','Mild white cheddar or provolone.']]},
+    {id:'quesadilla', n:'Cheese quesadilla', a:['quesadilla','quesadillas'], t:['cheesy','soft','hot'],
+      aisle:'The tortilla and cheese aisles, or most Mexican restaurants.',
+      r:{time:'10 min', ing:['1 flour tortilla','1/2 cup shredded cheese','A little butter or oil'],
+        steps:['Sprinkle the cheese over half the tortilla and fold it over.','Cook in a pan 2 minutes per side until golden and melted.']},
+      c:[['A smaller tortilla','The same thing, bite-size.'],['Cheese and plain rice quesadilla','Add a spoonful of rice.'],['Nachos with melted cheese','Crunchy chips with melted cheese.'],['Grilled cheese','The same melt with bread.']]},
+    {id:'pbj', n:'Peanut butter sandwich', a:['pb&j','pbj','peanut butter and jelly','peanut butter','pb and j','pbj sandwich'], t:['soft','sweet','cold'],
+      aisle:'The peanut butter and jelly aisle, and the bread aisle.',
+      r:{time:'5 min', ing:['2 slices bread','2 tbsp peanut butter','1 tbsp jelly'],
+        steps:['Spread the peanut butter on one slice and the jelly on the other.','Press together and cut however you like. Sunflower seed butter works the same if you need a nut-free swap.']},
+      c:[['A different jelly or honey','The same sandwich with a new sweet.'],['Peanut butter on crackers','Crunchy instead of soft.'],['Peanut butter and banana','Adds a soft fruit.'],['Peanut butter toast','Warm and melty.'],['Sunflower seed butter sandwich','Similar taste and texture.']]},
+    {id:'yogurt', n:'Yogurt', a:['yoghurt','greek yogurt','yogurt cup'], t:['smooth','creamy','cold','sweet'],
+      aisle:'The refrigerated dairy section.',
+      r:{time:'5 min', ing:['1 cup plain or vanilla yogurt','1 tbsp honey','1/2 cup chopped fruit'],
+        steps:['Stir the honey into the yogurt.','Top with the fruit, or stir it in.']},
+      c:[['The same brand in a different flavor','The same smooth texture.'],['A yogurt tube or pouch','The same taste in a different package.'],['A smoothie','Yogurt blended with fruit.'],['Yogurt with granola','Adds a little crunch on top.'],['Pudding','Another smooth, creamy treat.']]},
+    {id:'applesauce', n:'Applesauce', a:['apple sauce','applesauce pouch'], t:['smooth','sweet','cold'],
+      aisle:'The canned fruit or snack aisle.',
+      r:{time:'35 min', ing:['6 apples, peeled, cored and chopped','1/2 cup water','1 tbsp sugar, optional','A pinch of cinnamon, optional'],
+        steps:['Put everything in a pot, cover, and simmer on low for about 20 minutes until very soft.','Mash with a fork, or blend for a smooth texture.']},
+      c:[['Apple-pear or apple-peach sauce','The same smooth texture with a mild new flavor.'],['Fruit pouches','Smooth fruit puree.'],['Cinnamon applesauce','A little spice.'],['Baked apple','Soft and warm.'],['Thin apple slices','Crisp, only if you ever feel like it.']]},
+    {id:'banana', n:'Bananas', a:['banana'], t:['soft','sweet','cold'],
+      aisle:'The produce section.', r:null,
+      c:[['Banana bread or muffins','The same flavor, baked soft.'],['Banana chips','Crunchy and sweet.'],['Frozen banana pieces','Cold and soft.'],['A banana smoothie','Smooth and cold.'],['Plantain chips','A salty and sweet cousin.']]},
+    {id:'apples', n:'Apples', a:['apple','apple slices','sliced apples'], t:['crunchy','sweet','cold'],
+      aisle:'The produce section.', r:null,
+      c:[['Pears','The same crunch, softer and sweeter.'],['Dried apple chips','Crispy and light.'],['Apple with peanut butter','Adds a creamy dip.'],['Applesauce','The same flavor, smooth.'],['Apple cider','The same taste to sip.']]},
+    {id:'icecream', n:'Ice cream', a:['vanilla ice cream','icecream'], t:['smooth','creamy','cold','sweet'],
+      aisle:'The frozen dessert aisle, or any ice cream shop.',
+      r:{time:'15 min plus freezing', ing:['2 cups cold heavy cream','1 can (14 oz) sweetened condensed milk','2 tsp vanilla'],
+        steps:['Whip the cream until it holds stiff peaks.','Fold in the condensed milk and vanilla.','Pour into a loaf pan, cover, and freeze about 6 hours.']},
+      c:[['Frozen yogurt','Similar, a little lighter.'],['Gelato','Smoother and denser.'],['A milkshake','Ice cream, blended and sippable.'],['Soft serve','Lighter and airier.'],['Ice cream with sprinkles','A tiny bit of crunch.']]},
+    {id:'cookies', n:'Cookies', a:['cookie','chocolate chip cookie','chocolate chip cookies'], t:['chewy','sweet'],
+      aisle:'The cookie aisle or the bakery.',
+      r:{time:'30 min', ing:['1/2 cup butter, softened','1/2 cup brown sugar','1/4 cup white sugar','1 egg','1 tsp vanilla','1 1/4 cups flour','1/2 tsp baking soda','1/2 tsp salt','1 cup chocolate chips'],
+        steps:['Heat the oven to 350°F (175°C).','Beat the butter and sugars, then mix in the egg and vanilla.','Stir in the flour, baking soda and salt, then fold in the chips.','Scoop onto a pan and bake 10 to 12 minutes until the edges are golden.']},
+      c:[['The same cookie from a different brand','Close to what you know.'],['Sugar cookies','Plain and sweet.'],['Oatmeal cookies','A little chewier.'],['Shortbread','Buttery and crisp.'],['Brownies','Soft and chocolatey.']]},
+    {id:'mashed', n:'Mashed potatoes', a:['mashed potato','mashed potatos'], t:['soft','smooth','hot'],
+      aisle:'The produce section, or the refrigerated sides.',
+      r:{time:'30 min', ing:['2 lb potatoes, peeled and cubed','3 tbsp butter','1/2 cup warm milk','1 tsp salt'],
+        steps:['Boil the potatoes in salted water 15 to 20 minutes until very tender, then drain.','Mash with the butter and milk until smooth.']},
+      c:[['Mashed potatoes with extra butter','The same, richer.'],['Baked potato, mashed in the skin','Warm and soft.'],['Mashed sweet potato','A little sweeter.'],['Hash browns','The same potato, crisp.'],['Smooth potato soup','Warm and creamy.']]},
+    {id:'eggs', n:'Scrambled eggs', a:['eggs','egg','soft scrambled eggs'], t:['soft','savory','hot'],
+      aisle:'The refrigerated dairy section, or any diner.',
+      r:{time:'5 min', ing:['2 eggs','1 tbsp milk','Pinch of salt','1 tsp butter'],
+        steps:['Whisk the eggs, milk and salt.','Melt the butter in a pan on low heat, add the eggs, and stir gently for 2 to 3 minutes until set with no liquid left.']},
+      c:[['A soft omelet','The same eggs, folded.'],['An egg sandwich','Scrambled egg on a bun or toast.'],['French toast','Egg-dipped bread.'],['Egg fried rice','Rice with scrambled egg.'],['Pancakes','Egg in a sweet breakfast.']]},
+    {id:'bagel', n:'Bagel with cream cheese', a:['bagel','bagels','cream cheese'], t:['chewy','creamy','cold'],
+      aisle:'The bakery or bread aisle.', r:null,
+      c:[['English muffin with cream cheese','Similar but lighter.'],['Toast with cream cheese','The same spread on a different base.'],['A pretzel bagel','Chewier and saltier.'],['Mini bagels','Smaller.'],['Cream cheese on crackers','Crunchy instead of chewy.']]},
+    {id:'cheese', n:'Cheese', a:['string cheese','cheese slices','cheddar','cheese stick','cheese cubes'], t:['soft','salty','cold'],
+      aisle:'The refrigerated dairy section.', r:null,
+      c:[['A different mild cheese','Colby jack or mozzarella are close.'],['Cheese cubes','The same, bite-size.'],['Cheese and crackers','Adds crunch.'],['A cheese quesadilla','Melted instead.'],['Warm cheese sauce for dipping','Warm and smooth.']]},
+    {id:'muffins', n:'Muffins or banana bread', a:['muffin','banana bread','banana muffin','blueberry muffin'], t:['soft','sweet'],
+      aisle:'The bakery.',
+      r:{time:'40 min', ing:['3 ripe bananas, mashed','1/3 cup melted butter','3/4 cup sugar','1 egg','1 tsp vanilla','1 tsp baking soda','Pinch of salt','1 1/2 cups flour'],
+        steps:['Heat the oven to 350°F (175°C) and line a muffin tin.','Mix the bananas, butter, sugar, egg and vanilla.','Stir in the baking soda, salt and flour until just combined.','Fill the cups about 3/4 full and bake 20 to 25 minutes.']},
+      c:[['A different muffin flavor','Blueberry or chocolate chip.'],['Banana bread slices','The same flavor, sliceable.'],['A plain cupcake','Soft and sweet.'],['Pound cake','Dense and buttery.']]},
+    {id:'tomatosoup', n:'Tomato soup', a:['soup','creamy tomato soup'], t:['smooth','savory','hot'],
+      aisle:'The soup aisle.',
+      r:{time:'30 min', ing:['1 tbsp butter','1 small onion, chopped','28 oz can crushed tomatoes','1 cup broth','1/2 cup milk or cream','1/2 tsp sugar','Salt'],
+        steps:['Soften the onion in the butter for about 5 minutes.','Add the tomatoes and broth and simmer 15 minutes.','Blend until smooth, then stir in the milk, sugar and salt.']},
+      c:[['Creamy tomato soup','Milder and smoother.'],['Butternut squash soup','Smooth and slightly sweet.'],['Smooth potato soup','Creamy and mild.'],['Broth with soft noodles','Lighter.'],['Grilled cheese for dipping','A crunchy partner.']]},
+    {id:'oatmeal', n:'Oatmeal', a:['instant oatmeal','oats','porridge'], t:['soft','smooth','hot'],
+      aisle:'The cereal aisle.',
+      r:{time:'10 min', ing:['1/2 cup rolled oats','1 cup water or milk','Pinch of salt','Brown sugar to taste'],
+        steps:['Simmer the oats, liquid and salt for about 5 minutes, stirring.','Stir in the brown sugar.']},
+      c:[['Cream of wheat','Smoother and milder.'],['Overnight oats','Cold and creamy.'],['Baked oatmeal','Like a soft cake.'],['A granola bar','A chewy, crunchy cousin.'],['Oatmeal cookie','The sweet version.']]},
+    {id:'granolabar', n:'Granola bars', a:['granola bar','bars','cereal bar'], t:['chewy','sweet','cold'],
+      aisle:'The snack or cereal aisle.',
+      r:{time:'15 min plus chilling', ing:['2 cups rolled oats','1/2 cup honey','1/2 cup peanut butter or sunflower butter','1/2 cup mini chocolate chips'],
+        steps:['Warm the honey and nut butter together for about a minute, then stir into the oats.','Let it cool a few minutes, then fold in the chips.','Press into a lined pan, chill 1 hour, and cut into bars.']},
+      c:[['A different flavor from the same brand','Close to what you know.'],['Crunchy granola bars','A bit crunchier.'],['Rice cereal bars','Light and crisp.'],['Granola clusters','Loose, crunchy bits.']]},
+    {id:'smoothie', n:'Smoothies', a:['smoothie','milkshake','shake'], t:['smooth','cold','sweet'],
+      aisle:'The refrigerated drink section, or a smoothie shop.',
+      r:{time:'5 min', ing:['1 banana','1 cup frozen fruit','1/2 cup yogurt','1/2 cup milk'],
+        steps:['Put everything in a blender.','Blend until completely smooth.']},
+      c:[['One new fruit, a spoonful at a time','A tiny amount is easy to taste.'],['Frozen yogurt','Cold and creamy.'],['A fruit pouch','A similar taste.'],['A milkshake','Creamier.']]},
+    {id:'tortillachips', n:'Tortilla chips', a:['nachos','doritos','corn chips'], t:['crunchy','salty','cold'],
+      aisle:'The snack aisle.',
+      r:{time:'20 min', ing:['8 corn tortillas, cut into wedges','2 tbsp oil','Salt'],
+        steps:['Heat the oven to 350°F (175°C).','Brush the wedges with oil, salt them, and spread on a pan.','Bake 10 to 12 minutes until crisp.']},
+      c:[['Chips with melted cheese','Crunchy and cheesy.'],['Warm, smooth cheese dip','Warm and smooth.'],['Pita chips','The same crunch with a different taste.'],['Taco shells','Crunchy corn shapes.']]},
+    {id:'fruitsnacks', n:'Fruit snacks', a:['gummies','gummy bears','gummy snacks'], t:['chewy','sweet','cold'],
+      aisle:'The snack aisle.', r:null,
+      c:[['A different shape from the same brand','The same taste and chew.'],['Fruit leather','Chewy fruit strips.'],['Dried fruit','Chewy and slightly tangier.'],['Marshmallows','Soft and sweet.']]},
+    {id:'chocolate', n:'Chocolate', a:['chocolate bar','milk chocolate'], t:['smooth','sweet','cold'],
+      aisle:'The candy aisle.', r:null,
+      c:[['Chocolate-covered pretzels','Sweet and salty crunch.'],['Chocolate chip cookies','Chocolate in a soft bake.'],['Chocolate pudding','Smooth and creamy.'],['Hot chocolate','Warm and sippable.'],['Brownies','Soft and fudgy.']]}
+  ];
+  const TAGV = ['crunchy','soft','smooth','chewy','creamy','salty','sweet','plain','savory','cheesy','hot','cold'];
+  const FKEY = 'nts-foods';
+  let MYF = (function(){
+    try { const a = JSON.parse(localStorage.getItem(FKEY) || '[]'); if (Array.isArray(a)) return a.filter(x => x && typeof x.n === 'string').slice(0, 60); } catch(e){}
+    return [];
+  })();
+  let KSEL = -1, KTAB = 'find', KLATER = false;
+  const saveFoods = () => { try { localStorage.setItem(FKEY, JSON.stringify(MYF)); } catch(e){} };
+  function lev(a, b){
+    const m = a.length, n = b.length; if (Math.abs(m - n) > 3) return 9;
+    let p = Array.from({length: n + 1}, (_, j) => j);
+    for (let i = 1; i <= m; i++){
+      const c = [i];
+      for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      p = c;
+    }
+    return p[n];
+  }
+  function matchFood(s){
+    const q = norm(s); if (!q) return null;
+    let best = null, bs = 0;
+    FOODS.forEach(f => [f.n].concat(f.a).forEach(name => {
+      const nn = norm(name); let sc = 0;
+      if (nn === q) sc = 100;
+      else if (nn.length >= 4 && q.length >= 4 && q.includes(nn)) sc = 50 + nn.length;
+      else if (q.length >= 4 && nn.length >= 4 && nn.includes(q)) sc = 30 + q.length;
+      else if (q.length >= 5 && nn.length >= 5 && lev(q, nn) <= 2) sc = 20 - lev(q, nn);
+      if (sc > bs){ bs = sc; best = f; }
+    }));
+    return best;
+  }
+  const foodById = id => FOODS.find(f => f.id === id) || null;
+  function neighbors(tags, excludeId){
+    const S = new Set(tags), need = Math.min(2, tags.length);
+    return FOODS.filter(f => f.id !== excludeId).map(f => {
+      const ov = f.t.filter(t => S.has(t)).length;
+      return {f, ov, sc: ov - 0.15 * (f.t.length - ov)};
+    }).filter(x => x.ov >= need && need > 0).sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.f);
+  }
+  function addFood(text, id){
+    text = String(text || '').trim().slice(0, 40); if (!text) return;
+    const k = norm(text);
+    let i = MYF.findIndex(x => norm(x.n) === k);
+    if (i < 0){
+      const m = id ? foodById(id) : matchFood(text);
+      MYF.push({n: text, id: m ? m.id : null, tags: []}); i = MYF.length - 1; saveFoods();
+    }
+    KSEL = i; KTAB = 'find'; KLATER = false; renderKitchen();
+  }
+  function curFood(){ return KSEL >= 0 && MYF[KSEL] ? MYF[KSEL] : null; }
+  function renderKitchen(){
+    const box = $('#kiFoods'); box.textContent = '';
+    MYF.forEach((f, i) => {
+      box.appendChild(h('span', {class:'fd' + (i === KSEL ? ' on' : '')}, [
+        h('button', {type:'button', text:f.n, onclick: () => { KSEL = i; KTAB = 'find'; KLATER = false; renderKitchen(); }}),
+        h('button', {class:'x', type:'button', 'aria-label':'Remove ' + f.n, text:'x', onclick: () => {
+          MYF.splice(i, 1); saveFoods(); if (KSEL === i) KSEL = -1; else if (KSEL > i) KSEL--; renderKitchen(); }})
+      ]));
+    });
+    $('#kiHint').textContent = MYF.length ? 'Tap a food to see where to find it and how to make it. Your list stays on this device.' : 'Add the foods you love, one at a time. Your list stays on this device and is never sent anywhere.';
+    const f = curFood(), panel = $('#kiPanel');
+    panel.classList.toggle('hidden', !f);
+    if (!f) return;
+    $('#kiTitle').textContent = f.n;
+    setSeg($('#kiTabs'), 'data-t', KTAB);
+    renderPane(f);
+  }
+  function renderPane(f){
+    const pane = $('#kiPane'); pane.textContent = '';
+    const kb = f.id ? foodById(f.id) : null;
+    if (KTAB === 'find'){
+      pane.appendChild(h('h3', {text:'Where to find it'}));
+      if (kb) pane.appendChild(h('div', {text:'Usually: ' + kb.aisle}));
+      const st = h('div', {class:'stack'}, [
+        h('a', {class:'btn', href: mapSearchURL('grocery store'), target:'_blank', rel:'noopener', text:'Grocery stores near ' + LOC.name}),
+        h('a', {class:'btn ghostbtn', href: mapSearchURL(f.n), target:'_blank', rel:'noopener', text:'Places that serve ' + f.n.toLowerCase()}),
+        h('a', {class:'btn ghostbtn', href: webSearchURL(f.n + ' where to buy near ' + LOC.name), target:'_blank', rel:'noopener', text:'Search the web for it'})
+      ]);
+      pane.appendChild(st);
+      pane.appendChild(h('div', {class:'tip', text:'If the brand matters, snap a photo of the package so it is easy to match next time.'}));
+      if (kb && norm(kb.n) !== norm(f.n)) pane.appendChild(h('div', {class:'tip'}, ['Matched to "' + kb.n + '". ', h('button', {class:'linkbtn', type:'button', text:'Not right? Describe it myself', onclick: () => { f.id = null; f.tags = []; saveFoods(); renderKitchen(); }})]));
+    } else if (KTAB === 'make'){
+      if (kb && kb.r){
+        pane.appendChild(h('h3', {text:'Make it at home'}));
+        pane.appendChild(h('div', {class:'tip', text:'About ' + kb.r.time + '. A simple, plain version.'}));
+        pane.appendChild(h('h3', {text:'You need', style:'margin-top:10px'}));
+        pane.appendChild(h('ul', {}, kb.r.ing.map(x => h('li', {text:x}))));
+        pane.appendChild(h('h3', {text:'Steps'}));
+        pane.appendChild(h('ol', {}, kb.r.steps.map(x => h('li', {text:x}))));
+        pane.appendChild(h('div', {class:'tip', text:'Make it as plain as you like. Skip anything you do not want.'}));
+      } else {
+        pane.appendChild(h('h3', {text:'Make it at home'}));
+        pane.appendChild(h('div', {text: kb ? 'This one is easiest to buy, and there is no great home recipe to add here.' : "I don't have a recipe saved for this one yet."}));
+        pane.appendChild(h('div', {class:'stack'}, [h('a', {class:'btn', href: webSearchURL('easy plain homemade ' + f.n + ' recipe'), target:'_blank', rel:'noopener', text:'Search for an easy recipe'})]));
+      }
+    } else {
+      pane.appendChild(h('h3', {text:'Ideas for later'}));
+      pane.appendChild(h('div', {text:'Totally optional. These are close cousins of foods you already like. Skip every one if you want, and come back any time or never.'}));
+      if (!KLATER){
+        pane.appendChild(h('div', {class:'stack'}, [h('button', {class:'btn ghostbtn', type:'button', text:'Show me some ideas', onclick: () => { KLATER = true; renderPane(f); }})]));
+        return;
+      }
+      let list = null;
+      if (kb) list = kb.c.map(x => ({n:x[0], why:x[1]}));
+      else {
+        pane.appendChild(h('div', {class:'tip', text:'What is it like? Pick all the words that fit.'}));
+        const tp = h('div', {class:'tagpick'});
+        TAGV.forEach(t => tp.appendChild(h('button', {class:'fchip' + ((f.tags || []).includes(t) ? ' on' : ''), type:'button', text:t, onclick: () => {
+          f.tags = f.tags || []; const i = f.tags.indexOf(t); if (i >= 0) f.tags.splice(i, 1); else f.tags.push(t); saveFoods(); renderPane(f); }})));
+        pane.appendChild(tp);
+        if (!f.tags || !f.tags.length) return;
+        list = neighbors(f.tags, null).map(x => ({n:x.n, why:'Similar: ' + x.t.filter(t => f.tags.includes(t)).join(', ')}));
+      }
+      if (!list.length) pane.appendChild(h('div', {class:'tip', text:'Nothing close in my notes yet. Try picking a different mix of words.'}));
+      list.forEach(x => {
+        const have = MYF.some(m => norm(m.n) === norm(x.n));
+        pane.appendChild(h('div', {class:'cousin'}, [
+          h('div', {}, [h('b', {text:x.n}), h('small', {text:x.why})]),
+          have ? null : h('button', {type:'button', text:'Add to my foods', onclick: () => { const cur = curFood(); const sel = KSEL; addFood(x.n); KSEL = sel; KTAB = 'later'; KLATER = true; renderKitchen(); }})
+        ]));
+      });
+    }
+  }
+  function openKitchen(){
+    audio.pause(); CUR = 'kitchen'; setTheme(THEMES.kitchen); show('kitchen'); paintLoc(); renderKitchen();
+  }
+  REFRESH.kitchen = () => { const f = curFood(); if (f && KTAB === 'find') renderPane(f); };
+  $('#kiAdd').addEventListener('click', () => { const i = $('#kiIn'); addFood(i.value); i.value = ''; });
+  $('#kiIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('#kiAdd').click(); } });
+  $('#kiTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; KTAB = b.dataset.t; setSeg($('#kiTabs'), 'data-t', KTAB); if (curFood()) renderPane(curFood()); });
+  $('#kiBack').addEventListener('click', renderHub);
+
+  /* ---------- hub wiring ---------- */
+  buildLocBars();
+  $('#hubAntiq').addEventListener('click', openAntiq);
+  $('#hubOut').addEventListener('click', openOuting);
+  $('#hubShow').addEventListener('click', openShow);
+  $('#hubKitchen').addEventListener('click', openKitchen);
+})();
 
 renderHub();
 })();
