@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connection check</title>
+<style>
+body{margin:0;padding:22px 18px 60px;background:#0b2545;color:#fffaf0;font:17px/1.45 -apple-system,Helvetica,Arial,sans-serif}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:0 0 14px;color:#cdb8f2}
+button{font:700 19px -apple-system,Helvetica,Arial,sans-serif;padding:14px 22px;border-radius:12px;border:0;background:#f08ac4;color:#0b2545;width:100%}
+.row{margin:12px 0;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.08);word-break:break-word}
+.ok{border-left:6px solid #f2cf8a}.no{border-left:6px solid #ff7aa8}.wait{border-left:6px solid #cdb8f2}
+b{display:block;margin-bottom:2px}
+small{color:#cdb8f2}
+</style></head><body>
+<h1>Connection check</h1>
+<p>Tap the button, wait about 40 seconds, then take a screenshot of the whole page.</p>
+<button id="go" type="button">Run check</button>
+<div id="out"></div>
+<script>
+(function(){
+  var out = document.getElementById('out');
+  function row(name){ var d = document.createElement('div'); d.className = 'row wait'; d.innerHTML = '<b></b><small>testing...</small>'; d.firstChild.textContent = name; out.appendChild(d); return d; }
+  function done(d, good, text){ d.className = 'row ' + (good ? 'ok' : 'no'); d.lastChild.textContent = (good ? 'OK: ' : 'FAILED: ') + text; }
+  function timeout(ms){ return new Promise(function(r){ setTimeout(function(){ r('timeout'); }, ms); }); }
+  function jsonp(url, ms){
+    return new Promise(function(resolve, reject){
+      var cb = 'cb' + Math.random().toString(36).slice(2), s = document.createElement('script');
+      var t = setTimeout(function(){ cleanup(); reject(new Error('no answer in ' + (ms/1000) + 's')); }, ms);
+      function cleanup(){ clearTimeout(t); try { delete window[cb]; } catch(e){ window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+      window[cb] = function(d){ cleanup(); resolve(d); };
+      s.onerror = function(){ cleanup(); reject(new Error('script was blocked or refused')); };
+      s.src = url + (url.indexOf('?') < 0 ? '?' : '&') + (url.indexOf('deezer') > -1 ? 'output=jsonp&' : '') + 'callback=' + cb;
+      document.head.appendChild(s);
+    });
+  }
+  function reach(u){ return Promise.race([fetch(u, {mode:'no-cors', cache:'no-store'}).then(function(){ return 'reached'; }, function(e){ return 'unreachable (' + (e && e.name) + ')'; }), timeout(8000)]); }
+  var ITUNES = 'https://itunes.apple.com/search?media=music&entity=song&limit=3&country=US&term=nsync';
+  var DEEZER = 'https://api.deezer.com/search?q=' + encodeURIComponent('artist:"nsync"') + '&limit=3';
+  var previews = {};
+  async function run(){
+    document.getElementById('go').disabled = true; out.innerHTML = '';
+    var info = row('Your phone'); done(info, true, (navigator.userAgent.match(/(iPhone OS|CPU OS) [\d_]+/) || ['unknown iOS'])[0].replace(/_/g, '.') + ', online: ' + navigator.onLine);
+    var d;
+    d = row('1. Reach apple.com (any answer counts)'); var r1 = await reach('https://www.apple.com/favicon.ico'); done(d, r1 === 'reached', r1);
+    d = row('2. Reach example.com (any answer counts)'); var r2 = await reach('https://example.com/'); done(d, r2 === 'reached', r2);
+    d = row('3. Reach itunes.apple.com (any answer counts)'); var r3 = await reach(ITUNES); done(d, r3 === 'reached', r3);
+    d = row('4. Apple catalog, normal request (the one the game uses first)');
+    try { var res = await Promise.race([fetch(ITUNES), timeout(10000)]); if (res === 'timeout') throw new Error('no answer in 10s'); var txt = await res.text(); var j = null; try { j = JSON.parse(txt); } catch(e){}
+      if (j && j.results) { previews.itunes = (j.results[0] || {}).previewUrl; done(d, res.ok, 'status ' + res.status + ', ' + j.results.length + ' songs'); } else done(d, false, 'status ' + res.status + ', answer was not music data: ' + txt.slice(0, 80)); }
+    catch(e){ done(d, false, (e && e.name) + ': ' + (e && e.message)); }
+    d = row('5. Apple catalog, script method (the backup the game uses)');
+    try { var jd = await jsonp(ITUNES, 10000); previews.itunes = previews.itunes || (jd.results[0] || {}).previewUrl; done(d, true, jd.results.length + ' songs'); }
+    catch(e){ done(d, false, e.message); }
+    d = row('6. Deezer catalog, script method');
+    try { var dz = await jsonp(DEEZER, 10000); var first = (dz.data || [])[0]; if (first) previews.deezer = first.preview; done(d, !!first, first ? (dz.data.length + ' songs, preview link: ' + (first.preview ? 'yes' : 'no')) : 'answer had no songs: ' + JSON.stringify(dz).slice(0, 80)); }
+    catch(e){ done(d, false, e.message); }
+    d = row('7. Deezer catalog, normal request');
+    try { var rz = await Promise.race([fetch(DEEZER), timeout(10000)]); if (rz === 'timeout') throw new Error('no answer in 10s'); done(d, rz.ok, 'status ' + rz.status); }
+    catch(e){ done(d, false, (e && e.name) + ': ' + (e && e.message)); }
+    var ps = [['8. Apple song preview audio', previews.itunes], ['9. Deezer song preview audio', previews.deezer]];
+    for (var i = 0; i < ps.length; i++){
+      d = row(ps[i][0]);
+      if (!ps[i][1]) { done(d, false, 'skipped, no preview link came back'); continue; }
+      var ans = await new Promise(function(resolve){ var a = new Audio(); var t = setTimeout(function(){ resolve('no answer in 10s (iPhone may wait for a tap, so this one can be inconclusive)'); }, 10000);
+        a.preload = 'auto'; a.addEventListener('loadedmetadata', function(){ clearTimeout(t); resolve('loaded, ' + Math.round(a.duration) + 's clip'); });
+        a.addEventListener('error', function(){ clearTimeout(t); resolve('FAILEDX error code ' + (a.error && a.error.code)); }); a.src = ps[i][1]; a.load(); });
+      done(d, ans.indexOf('loaded') === 0, ans.replace('FAILEDX ', ''));
+    }
+    var end = row('Finished'); done(end, true, 'Screenshot this whole page and send it over.');
+    document.getElementById('go').disabled = false;
+  }
+  document.getElementById('go').addEventListener('click', run);
+})();
+</script></body></html>
