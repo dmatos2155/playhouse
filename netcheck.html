@@ -53,8 +53,15 @@ small{color:#cdb8f2}
     d = row('5. Apple catalog, script method (the backup the game uses)');
     try { var jd = await jsonp(ITUNES, 10000); previews.itunes = previews.itunes || (jd.results[0] || {}).previewUrl; done(d, true, jd.results.length + ' songs'); }
     catch(e){ done(d, false, e.message); }
-    d = row('6. Deezer catalog, script method');
-    try { var dz = await jsonp(DEEZER, 10000); var first = (dz.data || [])[0]; if (first) previews.deezer = first.preview; done(d, !!first, first ? (dz.data.length + ' songs, preview link: ' + (first.preview ? 'yes' : 'no')) : 'answer had no songs: ' + JSON.stringify(dz).slice(0, 80)); }
+    d = row('6. Deezer, find the artist');
+    var dzid = null;
+    try { var ar = await jsonp('https://api.deezer.com/search/artist?q=nsync&limit=5', 10000); var names = (ar.data || []).map(function(x){ return x.name; });
+      var hit = (ar.data || []).filter(function(x){ return String(x.name).toLowerCase().replace(/[^a-z0-9]/g, '') === 'nsync'; })[0]; if (hit) dzid = hit.id;
+      done(d, !!hit, hit ? ('found ' + hit.name) : ('no match, got: ' + (names.join(', ') || JSON.stringify(ar).slice(0, 80)))); }
+    catch(e){ done(d, false, e.message); }
+    d = row('6b. Deezer, the artist\u2019s songs');
+    try { if (!dzid) throw new Error('skipped, no artist id'); var tp = await jsonp('https://api.deezer.com/artist/' + dzid + '/top?limit=5', 10000); var first = (tp.data || [])[0]; if (first) previews.deezer = first.preview;
+      done(d, !!first, first ? (tp.data.length + ' songs, preview link: ' + (first.preview ? 'yes' : 'no') + ', cover: ' + ((first.album && first.album.cover_medium) ? 'yes' : 'no')) : 'no songs: ' + JSON.stringify(tp).slice(0, 80)); }
     catch(e){ done(d, false, e.message); }
     d = row('7. Deezer catalog, normal request');
     try { var rz = await Promise.race([fetch(DEEZER), timeout(10000)]); if (rz === 'timeout') throw new Error('no answer in 10s'); done(d, rz.ok, 'status ' + rz.status); }
