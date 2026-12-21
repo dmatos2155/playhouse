@@ -1,0 +1,37 @@
+{
+ "id": "ghost-light-2026",
+ "note": "PRIVATE PLAN for the writer of the weekly chapters. Do not copy the culprit into story.json until the final chapter.",
+ "tone": "Cozy mystery. No graphic violence, no gore, no cruelty to animals, no strong language, no real people or real brands. Warm, witty, third person past tense, from Nell's point of view.",
+ "culprit": "pruitt",
+ "motive": "Walter Pruitt, treasurer and landlord, has quietly taken money from the building fund for years by billing the theater for repairs that were never done, through his own company, Pruitt Property Management. Maggie found out when she compared the old blue account book with the new one. She told him she would take it to the board after opening night.",
+ "method": "After the board meeting Walter pretended to leave at 10:30. He came back at about 11:20 through the loading dock with his landlord's key, which is not on Priya's key log. He found Maggie in the prop room gathering things and they argued. In anger he struck her once with the brass candlestick from the prop shelf. He panicked, took the old blue ledger from the office, and unplugged the ghost light and switched off the stage circuit at 11:41 so that Toby in the booth would not see anyone crossing the stage. He left through the loading dock, and the snow had stopped at 11:30, so his overshoe prints show clearly.",
+ "timeline": [
+  "9:00 pm dress rehearsal ends",
+  "10:00 pm board meeting in the office: Maggie, Walter, Priya taking minutes. Maggie asks Walter to stay a moment (Priya notices but does not hear).",
+  "10:15 pm Desmond leaves, without his scarf",
+  "10:30 pm Walter says he leaves, and he does leave the building, but only to come back",
+  "10:20 pm Ines checks in at the Wicklow Inn (the night clerk can confirm), so she has an alibi",
+  "11:00 pm Priya leaves after plugging in the ghost light",
+  "11:05 pm Desmond returns for his scarf, but it is not in the dressing room where he looks, so he leaves again at 11:15 (Toby sees him from the booth and has not mentioned it yet)",
+  "11:20 pm Walter returns through the loading dock",
+  "11:30 pm snow stops, Cordelia leaves the costume loft by the front door at about this time (nobody saw her, but her loft light was seen by a neighbor)",
+  "11:35 pm Maggie dies in the prop room",
+  "11:41 pm stage circuit and ghost light go dark",
+  "11:45 pm Toby leaves the booth, sees nothing, and goes home by the front"
+ ],
+ "red_herrings": {
+  "hale": "Owes money and came back for his scarf at 11:05. Innocent: he left at 11:15 and a neighbor saw his car go.",
+  "finch": "Feud with Maggie and a rival job offer in her bag. Innocent: she was upstairs sewing and the thread she left in her machine proves she was there.",
+  "marlowe": "Heir to the theater, and asks about the will first. Innocent: she was at the Wicklow Inn with an alibi, and she wants to sell the theater for her own reasons, but did not kill Maggie.",
+  "nandakumar": "The key log has her initials last, she is precise and holds all the keys. Innocent: she left at 11:00 and has a ride home with the baker's van.",
+  "quill": "Was in the building all night and the log shows the 11:41 event. Innocent: he is the one who reported it."
+ },
+ "clue_plan": {
+  "1": "DONE: ghost light unplugged; candlestick missing; account book missing.",
+  "2": "DONE: stage circuit off at 11:41; Desmond's scarf; peppermint wrapper (red and white striped). Walter has a cough and sucks peppermints, but so do others.",
+  "3": "The missing book was the OLD BLUE LEDGER. Nell finds Maggie's planner entry: 'W. after the meeting. Bring the blue book.' Priya says the board meeting ran long and Maggie asked someone to stay behind. Nell learns Walter's company is paid by the theater every few months for 'repairs'. Make Desmond's debt and Cordelia's job offer feel suspicious.",
+  "4": "Snow tracks at the loading dock: one set of rubber overshoe prints with a distinctive buckle, coming and going, made after the snow stopped at 11:30. They lead to the parking lot where Walter's old car sits. Walter says his car never left home. Toby admits he saw Desmond return for the scarf at 11:05. Priya's key log does not list the landlord's master key.",
+  "5": "Wick leads Nell to a costume trunk where Maggie hid a COPY of the old ledger pages. They show 'repairs' billed to Pruitt Property Management, a fake invoice number repeated, and a leak that was never fixed. The red and white peppermints are a vintage brand Walter keeps in an old tin in his overcoat. Clues now point squarely at Walter, but he is charming and seems kind.",
+  "6": "FINAL. Nell gathers the company in the theater with Okafor. She explains the timeline, tracks, wrapper, ledger copy, the key and the 11:41 switch. Walter tries to bluster, then confesses quietly. Also show who was innocent and what each of them was hiding. End warmly: the ghost light is plugged in again, Wick on the stage, and Nell stays on at the theater. Add 'final': true and the 'solution' object with culprit 'pruitt' and a two sentence summary."
+ }
+}

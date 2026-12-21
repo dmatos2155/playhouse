@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "id": "ghost-light-2026",
+ "title": "The Ghost Light Mystery",
+ "setting": "The Gilded Lantern Theater in the snowy village of Wicklow Falls, the week before Christmas.",
+ "intro": "On the morning of opening night, the theater's founder is found in the prop room, and the ghost light that should have been burning all night is dark. Nell Harrow, who mends costumes and notices things, has a week or two to work out who did it.",
+ "totalChapters": 6,
+ "cast": [
+  {
+   "id": "hale",
+   "name": "Desmond Hale",
+   "role": "Leading man",
+   "bio": "Charming and well loved by audiences. Everyone knows he owes money to half the town."
+  },
+  {
+   "id": "nandakumar",
+   "name": "Priya Nandakumar",
+   "role": "Stage manager",
+   "bio": "Careful, precise and always holding a clipboard. She keeps the keys and the rehearsal reports."
+  },
+  {
+   "id": "finch",
+   "name": "Cordelia Finch",
+   "role": "Costume designer",
+   "bio": "Brilliant with a needle and sharp with her words. She and Maggie have been feuding since September."
+  },
+  {
+   "id": "pruitt",
+   "name": "Walter Pruitt",
+   "role": "Treasurer and landlord",
+   "bio": "Courteous and old fashioned. He owns the building and keeps the books."
+  },
+  {
+   "id": "marlowe",
+   "name": "Ines Marlowe",
+   "role": "Maggie's niece",
+   "bio": "Arrived from the city the night before opening. She is Maggie's only relative."
+  },
+  {
+   "id": "quill",
+   "name": "Toby Quill",
+   "role": "Lighting technician",
+   "bio": "Nineteen, nervous and very good with the new light board."
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The Ghost Light",
+   "date": "2026-12-20",
+   "text": "Wicklow Falls looked like a snow globe somebody had forgotten to put away. Nell Harrow stamped the slush off her boots on the steps of the Gilded Lantern Theater at a quarter to seven on the morning of opening night, and wished she had worn a second pair of socks.\n\nShe had come home in October to mend costumes and sell tickets, which was her polite way of saying she needed a job that had nothing to do with a newsroom. Maggie Voss, the theater's founder, had hired her over a pot of tea and a plate of shortbread. \"You notice things,\" Maggie had said. \"A theater needs people who notice things.\"\n\nThe side door was already open. Inside, the backstage hall smelled of dust and pine garland, and somewhere in the dark a cat was complaining. Wick, the theater's black cat, sat in the middle of the bare stage and glared at the empty spot in front of him.\n\nThat was the first thing Nell noticed. The ghost light was dark.\n\nEvery theater leaves one bulb burning on the stage overnight, on a tall stand, so that nobody walks into the orchestra pit in the dark. It is also an old superstition, for the ghosts. Priya Nandakumar, the stage manager, plugged in the Lantern's ghost light every single night. She had told Nell so twice, with a clipboard in her hand.\n\nNell found the lamp on its stand in the wings. It had been unplugged, and the cord was coiled in a neat circle at the base, the way a person coils a cord when they care about cords.\n\n\"Nell.\" Priya was sitting on the bottom step of the stairs to the prop room, holding her clipboard against her chest like a shield. Her face had no color in it. \"Don't go in there. It's Maggie.\"\n\nBy the time Detective Sergeant Okafor arrived, stamping and apologizing for the snow, the whole company had gathered in the lobby in their coats. Nell stayed near the prop room door and did what Maggie had hired her to do. She noticed things.\n\nThe brass candlestick that usually stood on the second shelf was gone, leaving a clean ring in the dust. And across the hall, through the open office door, she could see Maggie's long shelf of account books. One of them was missing too. It had left a perfect rectangle in the dust, with a little pair of reading glasses sitting beside the gap, as if Maggie had just set them down to look for something.\n\nWick wound around Nell's ankles and yowled.\n\n\"I know,\" she told him quietly. \"Somebody wanted it dark in here.\"\n\nOutside, the snow had stopped. Opening night was twelve hours away, and somebody in that lobby knew exactly what had happened to Maggie Voss.",
+   "clues": [
+    "The ghost light, which Priya swears she plugs in every night, was unplugged and its cord coiled neatly.",
+    "The brass candlestick from the second prop shelf is missing.",
+    "A thick account book is missing from Maggie's office shelf, and her reading glasses were left beside the gap."
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Everyone Has Somewhere to Be",
+   "date": "2026-12-20",
+   "text": "Detective Sergeant Okafor set up in the Lantern's green room, which, in a theater, is never green. It was a faded plum, with a velvet sofa and a kettle. He talked to the company one at a time, and Nell, who had been told firmly to keep out of it, found plenty of reasons to be mending a hem in the hallway.\n\nDesmond Hale went first. The leading man of \"The Snow Queen's Bargain\" came out looking handsome and a little gray. He told everyone within earshot that he had left at ten fifteen, straight after rehearsal, and had gone home to rest his voice. Nell glanced at the dressing room door. His long plaid scarf was hanging on its hook, the one he wore everywhere, the one he had been wearing at ten o'clock. \"Left it behind,\" he said, when he saw her looking. \"Silly of me.\"\n\nCordelia Finch, the costume designer, did not bother to look sad. \"Maggie and I had not spoken civilly since September,\" she told the hallway, snapping a thread between her teeth. \"I will not pretend to weep. But I did not kill her.\" She had stayed late in the costume loft, sewing, until half past eleven. Nobody had seen her there.\n\nInes Marlowe, Maggie's niece, arrived from the city around nine with a suitcase and a very good coat. She had checked in at the Wicklow Inn, she said, and had come over first thing, hearing the sirens. She cried easily and wiped her eyes carefully. Nell noticed that she asked Okafor about the will before she asked about the funeral.\n\nWalter Pruitt, the theater's treasurer and landlord, was the only one who seemed truly shaken. He was a courteous man in an old overcoat, who patted his pockets while he spoke. \"The board met at ten, you know, just a short meeting,\" he said. \"I went home at half past, and I slept like a log. I wish to heaven I had stayed.\"\n\nIt was Toby Quill who gave Nell something to chew on. The nineteen year old lighting technician had been up in the booth until a quarter to midnight, running the new LED rig, and he was white as paper. \"The light board has a log,\" he whispered, when she handed him a cup of tea. \"It says the whole stage circuit went off at 11:41. I thought it was the breaker. I didn't go down. I should have gone down.\"\n\n\"You couldn't have known,\" said Nell.\n\nBehind them Wick had gone quiet, which was never a good sign. He was crouched under the costume rack in the hall with one paw stretched out, patting at something small. Nell knelt and fished it out.\n\nIt was a candy wrapper, red and white, twisted at both ends like a tiny peppermint.\n\nShe turned it over in her fingers. Half the company, she realized, sucked peppermints before a show, for their throats, for their nerves. Which meant that this was either a clue, or nothing at all.\n\nShe tucked it into her pocket. Wick, satisfied, went to sleep.",
+   "clues": [
+    "Toby's light board log shows the whole stage circuit switched off at 11:41 the night before.",
+    "Desmond says he left at 10:15, but his scarf was still in the dressing room.",
+    "Wick found a red and white peppermint wrapper under the costume rack. Plenty of people suck peppermints."
+   ]
+  }
+ ],
+ "final": false
+}
