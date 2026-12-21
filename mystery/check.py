@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks mystery/story.json (and the bible) before a commit. Run from the repo root: python3 mystery/check.py"""
+"""Checks mystery/story.json (and the private plan file, plan-7f3k29xq.json) before a commit. Run from the repo root: python3 mystery/check.py"""
 import json, re, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
 errs = []
@@ -9,9 +9,9 @@ try:
 except Exception as e:
     print('story.json is not valid JSON:', e); sys.exit(1)
 try:
-    b = json.load(open(os.path.join(here, 'bible.json'), encoding='utf-8'))
+    b = json.load(open(os.path.join(here, 'plan-7f3k29xq.json'), encoding='utf-8'))
 except Exception as e:
-    b = None; bad('bible.json is not valid JSON: %s' % e)
+    b = None; bad('the private plan file is not valid JSON: %s' % e)
 DASH = re.compile('[\u2013\u2014]')
 def clean(label, v, lo=1, hi=2000):
     if not isinstance(v, str) or not (lo <= len(v) <= hi): bad('%s must be text of %d to %d characters' % (label, lo, hi)); return
@@ -55,9 +55,9 @@ if not errs:
         if not isinstance(sol, dict) or sol.get('culprit') not in ids: bad('solution.culprit must be one of the cast ids')
         else:
             clean('solution summary', sol.get('summary'), 30, 600)
-            if b and b.get('culprit') != sol['culprit']: bad('solution.culprit does not match the culprit in bible.json')
+            if b and b.get('culprit') != sol['culprit']: bad('solution.culprit does not match the culprit in the private plan file')
     elif 'solution' in s: bad('do not include solution until the final chapter')
-    if b and b.get('id') != s['id']: bad('bible.json id does not match story.json id')
+    if b and b.get('id') != s['id']: bad('the private plan file id does not match story.json id')
     if b and s.get('final') is not True and b.get('culprit') and re.search(r'\b' + re.escape(str(b['culprit'])) + r'\b', json.dumps(s.get('chapters', []))): pass
 if errs:
     print('PROBLEMS:'); [print(' -', e) for e in errs]; sys.exit(1)
