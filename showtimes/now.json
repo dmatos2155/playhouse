@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "asof": "2026-12-24",
+ "movies": [
+  {"date": "2026-12-18", "title": "Dune: Part Three", "note": "Wide release. The finale of the sci-fi trilogy."},
+  {"date": "2026-12-18", "title": "Avengers: Doomsday", "note": "Wide release. Action, adventure and sci-fi."},
+  {"date": "2026-12-18", "title": "It's a Wonderful Life", "note": "80th anniversary screenings. Limited release, so check your local theater."},
+  {"date": "2026-12-23", "title": "The Angry Birds Movie 3", "note": "Wide release. Animated family comedy."},
+  {"date": "2026-12-25", "title": "Jumanji: Open World", "note": "Wide release. Adventure comedy."},
+  {"date": "2026-12-25", "title": "Werwulf", "note": "Limited release. A werewolf horror film from director Robert Eggers."},
+  {"date": "2026-12-25", "title": "Mr. Irrelevant", "note": "A true-story sports drama."},
+  {"date": "2027-01-15", "title": "The Beekeeper 2", "note": "Wide release. Action thriller."},
+  {"date": "2027-01-22", "title": "Air Bud Returns", "note": "Wide release. Family comedy."},
+  {"date": "2027-01-29", "title": "The Rescue", "note": "Wide release. A modern western drama."}
+ ],
+ "stages": {
+  "gbsc": [
+   {"date": "2026-12-31", "title": "A New Year's Eve Pops Spectacular: A Toast to Hollywood", "note": "3pm and 7pm"},
+   {"date": "2027-02-26", "end": "2027-03-14", "title": "Webster's Bitch", "note": "A play by Jacqueline Bircher"}
+  ],
+  "chev": [
+   {"date": "2026-12-30", "title": "Bob Marley, comedian", "note": ""},
+   {"date": "2027-01-23", "title": "Bored Teachers: Is It Friday Yet?! Comedy Tour", "note": ""},
+   {"date": "2027-02-06", "title": "Alan Cumming: Uncut", "note": ""},
+   {"date": "2027-03-05", "title": "Nurse Blake: But Did You Die? Comedy Tour", "note": ""}
+  ]
+ }
+}
