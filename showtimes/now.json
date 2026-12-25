@@ -2,27 +2,29 @@
  "schema": 1,
  "asof": "2026-12-24",
  "movies": [
-  {"date": "2026-12-18", "title": "Dune: Part Three", "note": "Wide release. The finale of the sci-fi trilogy."},
+  {"date": "2026-12-18", "title": "Dune: Part Three", "note": "Wide release. Sci-fi action and adventure."},
   {"date": "2026-12-18", "title": "Avengers: Doomsday", "note": "Wide release. Action, adventure and sci-fi."},
-  {"date": "2026-12-18", "title": "It's a Wonderful Life", "note": "80th anniversary screenings. Limited release, so check your local theater."},
+  {"date": "2026-12-18", "title": "It's a Wonderful Life", "note": "80th anniversary screenings through Dec 25. Limited release, so check your local theater."},
   {"date": "2026-12-23", "title": "The Angry Birds Movie 3", "note": "Wide release. Animated family comedy."},
-  {"date": "2026-12-25", "title": "Jumanji: Open World", "note": "Wide release. Adventure comedy."},
+  {"date": "2026-12-25", "title": "Jumanji: Open World", "note": "Wide release. Action, adventure and comedy."},
+  {"date": "2026-12-25", "title": "Mr. Irrelevant", "note": "Wide release. A true-story sports drama."},
   {"date": "2026-12-25", "title": "Werwulf", "note": "Limited release. A werewolf horror film from director Robert Eggers."},
-  {"date": "2026-12-25", "title": "Mr. Irrelevant", "note": "A true-story sports drama."},
-  {"date": "2027-01-15", "title": "The Beekeeper 2", "note": "Wide release. Action thriller."},
-  {"date": "2027-01-22", "title": "Air Bud Returns", "note": "Wide release. Family comedy."},
-  {"date": "2027-01-29", "title": "The Rescue", "note": "Wide release. A modern western drama."}
+  {"date": "2027-01-15", "title": "The Beekeeper 2", "note": "Wide release. Action, crime and thriller."},
+  {"date": "2027-01-15", "title": "Children of Blood and Bone", "note": "Action, adventure and fantasy."},
+  {"date": "2027-01-22", "title": "Air Bud Returns", "note": "Wide release. Family sports comedy."}
  ],
  "stages": {
   "gbsc": [
    {"date": "2026-12-31", "title": "A New Year's Eve Pops Spectacular: A Toast to Hollywood", "note": "3pm and 7pm"},
-   {"date": "2027-02-26", "end": "2027-03-14", "title": "Webster's Bitch", "note": "A play by Jacqueline Bircher"}
+   {"date": "2027-01-08", "end": "2027-01-10", "title": "The Doo Wop Show", "note": "Presented by Richard Willis. 2pm performances"},
+   {"date": "2027-02-26", "end": "2027-03-14", "title": "Webster's Bitch", "note": "A play by Jacqueline Bircher"},
+   {"date": "2027-04-09", "end": "2027-04-25", "title": "Agatha Christie's Murder on the Orient Express", "note": "Adapted for the stage by Ken Ludwig"}
   ],
   "chev": [
-   {"date": "2026-12-30", "title": "Bob Marley, comedian", "note": ""},
-   {"date": "2027-01-23", "title": "Bored Teachers: Is It Friday Yet?! Comedy Tour", "note": ""},
-   {"date": "2027-02-06", "title": "Alan Cumming: Uncut", "note": ""},
-   {"date": "2027-03-05", "title": "Nurse Blake: But Did You Die? Comedy Tour", "note": ""}
+   {"date": "2026-12-30", "title": "Bob Marley Comedian", "note": "8pm"},
+   {"date": "2027-01-23", "title": "Bored Teachers \"Is It Friday Yet?!\" Comedy Tour", "note": "7pm"},
+   {"date": "2027-02-06", "title": "Alan Cumming: Uncut", "note": "7pm"},
+   {"date": "2027-03-05", "title": "Nurse Blake: But Did You Die? Comedy Tour", "note": "7:30pm"}
   ]
  }
 }
